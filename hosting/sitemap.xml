@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shiftlion.app/impressum.html</loc></url>
 
   <url>
     <loc>https://shiftlion.app/</loc>
@@ -333,6 +332,14 @@
 
   <url>
     <loc>https://shiftlion.app/en/privacy.html</loc>
+  </url>
+
+  <url>
+    <loc>https://shiftlion.app/impressum.html</loc>
+  </url>
+
+  <url>
+    <loc>https://shiftlion.app/en/legal-notice.html</loc>
   </url>
 
   <url>

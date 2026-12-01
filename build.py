@@ -61,8 +61,8 @@ SEO_TITLES = {
     "en/night-allowance-calculator.html": "Night Allowance Calculator: Calculate Night Hours | Shift Lion",
     "en/hourly-wage-calculator.html": "Hourly Wage Converter: Salary to Hourly Pay | Shift Lion",
     "en/compare-shifts.html": "Compare Shifts & Find Shared Days Off | Shift Lion",
-    "en/schichtplaner-online.html": "Online Shift Planner: Create a Free Shift Schedule | Shift Lion",
-    "en/schichtzulagen-rechner.html": "Shift Premium Calculator – Custom Rates | Shift Lion",
+    "en/schichtplaner-online.html": "Free Online Shift Planner & Shift Calendar | Shift Lion",
+    "en/schichtzulagen-rechner.html": "Shift Allowance Calculator: Estimate Shift Premiums | Shift Lion",
     "en/schichtplaner.html": "Personal Shift Calendar App for Shift Workers | Shift Lion",
     "en/dienstplan-app.html": "Duty Roster App: Transfer Your Employer Schedule | Shift Lion",
 }
@@ -88,8 +88,8 @@ SEO_DESCRIPTIONS = {
     "en/overtime-calculator.html": "Calculate overtime pay and compare it with time off in lieu, including your own allowance rate.",
     "en/hourly-wage-calculator.html": "Convert monthly or annual gross salary to hourly pay using weekly hours and working weeks, with bonuses included separately.",
     "en/compare-shifts.html": "Compare two shift rotations and find shared days off directly in the monthly calendar.",
-    "en/schichtplaner-online.html": "Create a free online shift schedule: enter your rotation and generate monthly and yearly plans as a PDF.",
-    "en/schichtzulagen-rechner.html": "Estimate gross pay with night, late, Sunday and public holiday premiums using your own hours and rates. Not a take-home pay calculator.",
+    "en/schichtplaner-online.html": "Create your shift calendar online with a free shift planner. Enter your rotation, view monthly and yearly schedules, then save them as a PDF.",
+    "en/schichtzulagen-rechner.html": "Estimate gross shift pay with night, late, Sunday and public holiday allowances using your own hours and premium rates.",
     "en/schichtplaner.html": "Install the Shift Lion Android shift planner for free: plan personal rotations offline without a mandatory account, compare schedules and review estimated pay.",
     "en/dienstplan-app.html": "Transfer the duty roster created by your employer into a personal calendar and add leave, appointments and days off.",
 }
@@ -1431,7 +1431,7 @@ def build():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_step9_tool(relative, item).replace("/tool-foundation.css?v=3", "/tool-foundation.css?v=10").replace("/tool-foundation.js?v=4", "/tool-foundation.js?v=13"), encoding="utf-8")
 
-    published_trust_pages = [relative for relative in TRUST_PAGES if relative not in {"impressum.html", "en/legal-notice.html"}]
+    published_trust_pages = list(TRUST_PAGES)
     for relative in published_trust_pages:
         target = OUT / relative
         target.parent.mkdir(parents=True, exist_ok=True)

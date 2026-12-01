@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Shift Allowance Calculator – Zuschläge online berechnen | Shift Lion</title>
+  <title>Shift Allowance Calculator: Estimate Shift Premiums | Shift Lion</title>
 
   <meta
     name="description"
-    content="Kostenloser Schichtzulagen Rechner: Berechne Nacht-, Spät-, Sonntags- und Feiertagszuschläge anhand deines Stundenlohns und deiner eigenen Zuschlagssätze."
+    content="Estimate gross shift pay with night, late, Sunday and public holiday allowances using your own hours and premium rates."
   />
 
   <link
@@ -20,12 +20,12 @@
 
   <meta
     property="og:title"
-    content="Shift Allowance Calculator – Zuschläge kostenlos berechnen"
+    content="Shift Allowance Calculator: Estimate Shift Premiums"
   />
 
   <meta
     property="og:description"
-    content="Berechne deinen Grundlohn und Zuschläge für Nacht-, Spät-, Sonn- und Feiertagsarbeit direkt online."
+    content="Estimate base pay and premiums for night, late, Sunday and public holiday work online."
   />
 
   <meta
@@ -44,7 +44,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Shift Lion Schichtzulagen Rechner",
+    "name": "Shift Lion Shift Allowance Calculator",
     "url": "https://shiftlion.app/en/schichtzulagen-rechner.html",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
@@ -53,7 +53,7 @@
       "price": "0",
       "priceCurrency": "EUR"
     },
-    "description": "Kostenloser Online-Rechner für Schichtzulagen und Zuschläge."
+    "description": "Free calculator for estimating gross shift pay and custom shift premiums."
   }
   </script>
 
@@ -427,41 +427,40 @@
         alt="Shift Lion Logo"
         class="brand-logo"
       />
-      <nav class="desktop-nav" aria-label="Main navigation"><a href="/en/">Startseite</a><a href="#rechner">Rechner</a><a href="/en/schichtplaner-online.html">Online-Planer</a><a class="nav-download" href="/download/android/">App herunterladen</a></nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu(this)">☰ Menü</button>
-      <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation" hidden><a href="/en/">Startseite</a><a href="#rechner" onclick="closeMenu()">Rechner öffnen</a><a href="/en/schichtplaner-online.html">Online-Planer</a><a class="mobile-download" href="/download/android/">App herunterladen</a></nav>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="/en/">Home</a><a href="#calculator">Calculator</a><a href="/en/schichtplaner-online.html">Online planner</a><a class="nav-download" href="/download/android/">Download app</a></nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu(this)">☰ Menu</button>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden><a href="/en/">Home</a><a href="#calculator" onclick="closeMenu()">Open calculator</a><a href="/en/schichtplaner-online.html">Online planner</a><a class="mobile-download" href="/download/android/">Download app</a></nav>
     </div>
 
-    <div class="hero-kicker">Kostenlos · flexibel · transparent</div>
-    <h1>Schichtzulagen Rechner</h1>
+    <div class="hero-kicker">Free · flexible · transparent</div>
+    <h1>Shift Allowance Calculator</h1>
 
     <p class="lead">
-      Berechne kostenlos deinen Grundlohn sowie Nacht-, Spät-, Sonntags- und
-      Feiertagszuschläge anhand deiner eigenen Arbeitszeiten und Zuschlagssätze.
+      Estimate your gross base pay and night, late, Sunday and public holiday
+      premiums using your own working hours and allowance rates.
     </p>
 
-    <div class="hero-points"><span>Nachtzuschlag</span><span>Spätschichtzulage</span><span>Sonntagszuschlag</span><span>Feiertagszuschlag</span><span>Eigene Sätze</span></div>
+    <div class="hero-points"><span>Night premium</span><span>Late-shift premium</span><span>Sunday premium</span><span>Holiday premium</span><span>Custom rates</span></div>
 
   </section>
 
-  <div class="trust-strip"><div>Direkt im Browser</div><div>Eigene Zuschlagssätze</div><div>Unverbindliche Brutto-Schätzung</div></div>
+  <div class="trust-strip"><div>Runs in your browser</div><div>Use your own premium rates</div><div>Non-binding gross estimate</div></div>
 
-  <section class="section" id="rechner">
+  <section class="section" id="calculator">
 
     <div class="calculator-layout">
 
     <div class="panel">
 
-    <h2>Schichtzulagen online berechnen</h2>
+    <h2>Estimate shift allowances online</h2>
 
 <p>
-  Gib deinen Stundenlohn, deine Gesamtarbeitszeit und die Stunden
-  mit Zuschlägen ein. Die Prozentsätze kannst du an deinen
-  Arbeits- oder Tarifvertrag anpassen.
+  Enter your hourly wage, total working hours and premium-eligible hours.
+  Adjust each percentage to match your contract or applicable agreement.
 </p>
 
 <div class="field">
-  <label for="hourlyWage">Stundenlohn</label>
+  <label for="hourlyWage">Hourly wage</label>
 
   <div class="input-wrap">
     <input
@@ -476,7 +475,7 @@
 </div>
 
 <div class="field">
-  <label for="totalHours">Gesamte Arbeitsstunden</label>
+  <label for="totalHours">Total working hours</label>
 
   <div class="input-wrap">
     <input
@@ -486,12 +485,12 @@
       step="0.25"
       value="160"
     />
-    <span class="suffix">Std.</span>
+    <span class="suffix">hrs</span>
   </div>
 </div>
 
 <div class="field">
-  <label>Nachtarbeit</label>
+  <label>Night work</label>
 
   <div class="rate-grid">
 
@@ -502,9 +501,9 @@
         min="0"
         step="0.25"
         value="0"
-        aria-label="Nachtstunden"
+        aria-label="Night hours"
       />
-      <span class="suffix">Std.</span>
+      <span class="suffix">hrs</span>
     </div>
 
     <div class="input-wrap">
@@ -514,7 +513,7 @@
         min="0"
         step="0.1"
         value="25"
-        aria-label="Nachtzuschlag in Prozent"
+        aria-label="Night premium percentage"
       />
       <span class="suffix">%</span>
     </div>
@@ -523,7 +522,7 @@
 </div>
 
 <div class="field">
-  <label>Spätschicht</label>
+  <label>Late shift</label>
 
   <div class="rate-grid">
 
@@ -534,9 +533,9 @@
         min="0"
         step="0.25"
         value="0"
-        aria-label="Spätschichtstunden"
+        aria-label="Late-shift hours"
       />
-      <span class="suffix">Std.</span>
+      <span class="suffix">hrs</span>
     </div>
 
     <div class="input-wrap">
@@ -546,7 +545,7 @@
         min="0"
         step="0.1"
         value="0"
-        aria-label="Spätschichtzulage in Prozent"
+        aria-label="Late-shift premium percentage"
       />
       <span class="suffix">%</span>
     </div>
@@ -554,12 +553,12 @@
   </div>
 
   <span class="field-note">
-    Optional, falls dein Arbeits- oder Tarifvertrag eine Spätschichtzulage vorsieht.
+    Optional, if your contract or applicable agreement provides a late-shift premium.
   </span>
 </div>
 
 <div class="field">
-  <label>Sonntagsarbeit</label>
+  <label>Sunday work</label>
 
   <div class="rate-grid">
 
@@ -570,9 +569,9 @@
         min="0"
         step="0.25"
         value="0"
-        aria-label="Sonntagsstunden"
+        aria-label="Sunday hours"
       />
-      <span class="suffix">Std.</span>
+      <span class="suffix">hrs</span>
     </div>
 
     <div class="input-wrap">
@@ -582,7 +581,7 @@
         min="0"
         step="0.1"
         value="50"
-        aria-label="Sonntagszuschlag in Prozent"
+        aria-label="Sunday premium percentage"
       />
       <span class="suffix">%</span>
     </div>
@@ -591,7 +590,7 @@
 </div>
 
 <div class="field">
-  <label>Feiertagsarbeit</label>
+  <label>Public holiday work</label>
 
   <div class="rate-grid">
 
@@ -602,9 +601,9 @@
         min="0"
         step="0.25"
         value="0"
-        aria-label="Feiertagsstunden"
+        aria-label="Public holiday hours"
       />
-      <span class="suffix">Std.</span>
+      <span class="suffix">hrs</span>
     </div>
 
     <div class="input-wrap">
@@ -614,7 +613,7 @@
         min="0"
         step="0.1"
         value="100"
-        aria-label="Feiertagszuschlag in Prozent"
+        aria-label="Public holiday premium percentage"
       />
       <span class="suffix">%</span>
     </div>
@@ -623,7 +622,7 @@
 </div>
 
 <div class="field">
-  <label>Weitere Zulage</label>
+  <label>Other percentage premium</label>
 
   <div class="rate-grid">
 
@@ -634,9 +633,9 @@
         min="0"
         step="0.25"
         value="0"
-        aria-label="Stunden mit weiterer Zulage"
+        aria-label="Hours with another premium"
       />
-      <span class="suffix">Std.</span>
+      <span class="suffix">hrs</span>
     </div>
 
     <div class="input-wrap">
@@ -646,7 +645,7 @@
         min="0"
         step="0.1"
         value="0"
-        aria-label="Weitere Zulage in Prozent"
+        aria-label="Other premium percentage"
       />
       <span class="suffix">%</span>
     </div>
@@ -654,12 +653,12 @@
   </div>
 
   <span class="field-note">
-    Zum Beispiel für eine individuell vereinbarte zusätzliche Zulage.
+    For example, an additional premium agreed in your contract.
   </span>
 </div>
 
 <div class="field">
-  <label for="flatAllowance">Feste zusätzliche Zulage</label>
+  <label for="flatAllowance">Additional flat allowance</label>
 
   <div class="input-wrap">
     <input
@@ -673,7 +672,7 @@
   </div>
 
   <span class="field-note">
-    Optional für monatliche oder pauschale Zulagen.
+    Optional for monthly or other flat allowances.
   </span>
 </div>
 
@@ -682,7 +681,7 @@
   class="primary-btn"
   id="calculate"
 >
-  Schichtzulagen berechnen
+  Calculate shift allowances
 </button>
 
 <button
@@ -690,13 +689,12 @@
   class="secondary-btn"
   id="resetCalculator"
 >
-  Rechner zurücksetzen
+  Reset calculator
 </button>
 
 <div class="warning">
-  Die voreingestellten Prozentsätze sind nur Beispielwerte.
-  Welche Zuschläge tatsächlich gelten, hängt unter anderem von
-  Arbeitsvertrag, Tarifvertrag, Arbeitszeit und individuellen Regelungen ab.
+  The preset percentages are examples only. Applicable premiums depend on
+  your country, contract, collective agreement, working time and individual rules.
 </div>
 
 </div>
@@ -706,59 +704,57 @@
   id="resultPanel"
 >
 
-  <h2>Deine Berechnung</h2>
+  <h2>Your estimate</h2>
 
   <div class="result-row">
-    <span class="result-label">Grundlohn</span>
+    <span class="result-label">Base pay</span>
     <span class="result-value" id="baseResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Nachtzuschlag</span>
+    <span class="result-label">Night premium</span>
     <span class="result-value" id="nightResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Spätschichtzulage</span>
+    <span class="result-label">Late-shift premium</span>
     <span class="result-value" id="lateResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Sonntagszuschlag</span>
+    <span class="result-label">Sunday premium</span>
     <span class="result-value" id="sundayResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Feiertagszuschlag</span>
+    <span class="result-label">Public holiday premium</span>
     <span class="result-value" id="holidayResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Weitere prozentuale Zulage</span>
+    <span class="result-label">Other percentage premium</span>
     <span class="result-value" id="otherResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Feste Zulage</span>
+    <span class="result-label">Flat allowance</span>
     <span class="result-value" id="flatResult">0,00 €</span>
   </div>
 
   <div class="result-row">
-    <span class="result-label">Zuschläge insgesamt</span>
+    <span class="result-label">Total premiums</span>
     <span class="result-value" id="allowanceResult">0,00 €</span>
   </div>
 
   <div class="result-total">
-    <span>Brutto inklusive eingegebener Zuschläge</span>
+    <span>Gross pay including entered premiums</span>
     <strong id="totalResult">0,00 €</strong>
   </div>
 
   <div class="warning">
-    Stunden können sich überschneiden. Wenn beispielsweise dieselbe Stunde
-    sowohl als Nacht-, Spät- oder Sonntagsstunde eingetragen wird, werden
-    die jeweiligen eingegebenen Zuschläge berücksichtigt. Ob Zuschläge
-    tatsächlich nebeneinander gezahlt werden, richtet sich nach den für dich
-    geltenden Regelungen.
+    Premium-eligible hours can overlap. If the same hour is entered as night,
+    late-shift or Sunday work, every entered premium is included. Your applicable
+    rules determine whether those premiums can actually be paid together.
   </div>
 
     </div>
@@ -767,88 +763,83 @@
 
     <div class="panel">
 
-      <h2>Wie funktioniert der Schichtzulagen Rechner?</h2>
+      <h2>How does the shift allowance calculator work?</h2>
 
       <p>
-        Zunächst wird dein Grundlohn aus Stundenlohn und gesamten
-        Arbeitsstunden berechnet.
+        First, the calculator multiplies your hourly wage by your total working hours.
       </p>
 
       <div class="example">
-        <strong>Beispiel:</strong>
-        160 Stunden × 20 € Stundenlohn = 3.200 € Grundlohn.
+        <strong>Example:</strong>
+        160 hours × €20 per hour = €3,200 base pay.
       </div>
 
       <p>
-        Für jede Zuschlagsart multipliziert der Rechner anschließend
-        Stundenlohn, entsprechende Stunden und deinen eingegebenen Prozentsatz.
+        For every premium, it multiplies the hourly wage, eligible hours and
+        the percentage you entered.
       </p>
 
       <div class="example">
-        <strong>Beispiel Nachtzuschlag:</strong>
-        40 Nachtstunden × 20 € × 25 % = 200 € Nachtzuschlag.
+        <strong>Night premium example:</strong>
+        40 night hours × €20 × 25% = €200 night premium.
       </div>
 
     </div>
 
     <div class="panel">
-      <h2>Häufige Fragen zu Schichtzulagen</h2>
+      <h2>Frequently asked questions about shift allowances</h2>
       <div class="faq-list">
-        <details><summary>Sind die Ergebnisse rechtlich verbindlich?</summary><p>Nein. Der Rechner liefert eine unverbindliche mathematische Schätzung anhand deiner Eingaben und ersetzt keine Lohnabrechnung oder Rechtsberatung.</p></details>
-        <details><summary>Warum kann ich die Prozentsätze selbst ändern?</summary><p>Zuschlagssätze können sich je nach Arbeitsvertrag, Tarifvertrag, Branche und konkreter Arbeitszeit unterscheiden.</p></details>
-        <details><summary>Berechnet der Rechner meinen Nettolohn?</summary><p>Nein. Angezeigt wird der Bruttolohn inklusive der eingegebenen Zuschläge. Steuern und Sozialabgaben werden nicht berechnet.</p></details>
-        <details><summary>Können sich Zuschlagsstunden überschneiden?</summary><p>Ja. Eingetragene Stunden werden je Kategorie berechnet. Ob mehrere Zuschläge gleichzeitig gezahlt werden, richtet sich nach den für dich geltenden Regelungen.</p></details>
+        <details><summary>Are the results legally binding?</summary><p>No. This is a non-binding mathematical estimate based on your entries, not payroll or legal advice.</p></details>
+        <details><summary>Why can I change every percentage?</summary><p>Premium rates vary by country, contract, collective agreement, industry and working time.</p></details>
+        <details><summary>Does the calculator estimate take-home pay?</summary><p>No. It shows a gross estimate including entered premiums; taxes and social contributions are not calculated.</p></details>
+        <details><summary>Can premium-eligible hours overlap?</summary><p>Yes. Entered hours are calculated by category, but your applicable rules determine whether several premiums can be paid together.</p></details>
       </div>
     </div>
 
     <div class="panel">
 
-      <h2>Warum gibt es keine festen Zuschlagssätze?</h2>
+      <h2>Why are there no fixed premium rates?</h2>
 
       <p>
-        Schichtzulagen können je nach Arbeitgeber, Tarifvertrag,
-        Arbeitsvertrag, Branche und konkreter Arbeitszeit unterschiedlich sein.
+        Shift premium rates vary by employer, country, contract, collective
+        agreement, industry and the hours actually worked.
       </p>
 
       <p>
-        Deshalb kannst du die Prozentsätze in diesem Rechner selbst eingeben.
-        So lässt sich das Tool beispielsweise mit deinen persönlichen
-        Vertragswerten verwenden, ohne pauschal einen bestimmten Tarif
-        vorauszusetzen.
-      </p>
-
-    </div>
-
-    <div class="panel">
-
-      <h2>Brutto-Netto-Rechner mit Schichtzulagen?</h2>
-
-      <p>
-        Dieser Rechner konzentriert sich bewusst auf deinen Bruttolohn
-        inklusive der eingegebenen Schichtzulagen.
-      </p>
-
-      <p>
-        Ein tatsächlicher Nettolohn hängt zusätzlich von zahlreichen
-        persönlichen Faktoren ab. Dazu können beispielsweise Steuermerkmale,
-        Sozialversicherung und die steuerliche Behandlung einzelner
-        Zuschläge gehören.
-      </p>
-
-      <p>
-        Deshalb wird hier kein pauschaler Nettobetrag ausgegeben,
-        der möglicherweise eine falsche Genauigkeit vermittelt.
+        You can therefore enter every percentage yourself. This lets you use
+        the calculator with your own agreed rates instead of relying on a
+        generic assumption.
       </p>
 
     </div>
 
     <div class="panel">
 
-      <h2>Schichten direkt online planen</h2>
+      <h2>Is this a take-home pay calculator?</h2>
 
       <p>
-        Wenn du neben deinen Zuschlägen auch deinen Schichtrhythmus
-        berechnen möchtest, kannst du unseren kostenlosen Online-Schichtplaner nutzen.
+        This calculator focuses on gross pay, including the shift premiums you enter.
+      </p>
+
+      <p>
+        Actual take-home pay depends on personal factors such as taxes, social
+        contributions and the local tax treatment of individual premiums.
+      </p>
+
+      <p>
+        The tool therefore does not display a generic net amount that could
+        suggest false precision.
+      </p>
+
+    </div>
+
+    <div class="panel">
+
+      <h2>Plan your shifts online</h2>
+
+      <p>
+        To turn a repeating rotation into a monthly or yearly calendar, use
+        the free online shift planner.
       </p>
 
       <a
@@ -864,24 +855,23 @@
 
   <section class="cta">
 
-    <h2>Schichten und Lohn zusammen im Blick</h2>
+    <h2>Keep shifts and estimated pay together</h2>
 
     <p>
-      Mit Shift Lion kannst du deinen Schichtplan auf Android verwalten
-      und deine voraussichtliche Vergütung anhand deiner Schichten
-      übersichtlicher verfolgen.
+      Shift Lion helps you manage your schedule on Android and keep estimated
+      shift pay easier to review.
     </p>
 
     <a
       href="/download/android/"
       class="btn"
     >
-      Shift Lion für Android herunterladen
+      Download Shift Lion for Android
     </a>
 
   </section>
 
-  <footer class="site-footer"><div class="footer-grid"><div><img src="/Shift-Lion-Logo-groß.png" alt="Shift Lion"><p>Schichtplanung und Vergütung übersichtlich an einem Ort.</p></div><div class="footer-col"><strong>Produkt</strong><a href="/en/">Startseite</a><a href="/en/schichtplaner-online.html">Online-Schichtplaner</a><a href="#rechner">Zuschlagsrechner</a></div><div class="footer-col"><strong>Shift Lion</strong><a href="mailto:masterinpocket@gmail.com">Kontakt</a><a href="/download/android/">Im Play Store öffnen</a></div></div><div class="footer-bottom">© 2026 Shift Lion · Master in Pocket</div></footer>
+  <footer class="site-footer"><div class="footer-grid"><div><img src="/Shift-Lion-Logo-groß.png" alt="Shift Lion"><p>Shift planning and estimated pay in one place.</p></div><div class="footer-col"><strong>Product</strong><a href="/en/">Home</a><a href="/en/schichtplaner-online.html">Online shift planner</a><a href="#calculator">Allowance calculator</a></div><div class="footer-col"><strong>Shift Lion</strong><a href="mailto:masterinpocket@gmail.com">Contact</a><a href="/download/android/">Open in Google Play</a></div></div><div class="footer-bottom">© 2026 Shift Lion · Master in Pocket</div></footer>
 
 </main>
 
@@ -924,7 +914,7 @@
 
   function euro(value) {
     return new Intl.NumberFormat(
-      "de-DE",
+      "en-GB",
       {
         style: "currency",
         currency: "EUR"
