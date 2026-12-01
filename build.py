@@ -10,6 +10,7 @@ SRC = ROOT / "src" / "pages"
 STATIC = ROOT / "static"
 OUT = ROOT / "hosting"
 CONFIG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+GA4_MEASUREMENT_ID = "G-340H6NWJ19"
 
 LEGACY_REDIRECT_PAGES = {"en/fruehschicht-tipps-englisch.html"}
 
@@ -541,13 +542,8 @@ def optimize_content_images(text):
 
 
 def remove_unpublished_legal_links(text):
-    """Do not expose links to the intentionally unpublished legal-notice drafts."""
-    return re.sub(
-        r'<a\s+[^>]*href=["\'](?:/impressum\.html|/en/legal-notice\.html)["\'][^>]*>.*?</a>',
-        '',
-        text,
-        flags=re.I | re.S,
-    )
+    """Legal notices are complete and may remain linked in page footers."""
+    return text
 
 
 def add_accessibility_foundation(text):
@@ -581,6 +577,30 @@ def add_accessibility_foundation(text):
             count=1,
             flags=re.I,
         )
+    return text
+
+
+def add_analytics_consent(text):
+    """Install Basic Consent Mode v2 and the shared consent UI on every page."""
+    if 'id="shiftlion-consent-default"' in text:
+        return text
+    consent_bootstrap = f'''<script id="shiftlion-consent-default">
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){{dataLayer.push(arguments);}};
+gtag('consent','default',{{
+  analytics_storage:'denied',
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied'
+}});
+</script><link rel="stylesheet" href="/analytics-consent.css?v=1"><script defer src="/analytics-consent.js?v=1" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>'''
+    text = re.sub(
+        r"</head>",
+        consent_bootstrap + "</head>",
+        text,
+        count=1,
+        flags=re.I,
+    )
     return text
 
 
@@ -1462,6 +1482,7 @@ def build():
         page = integrate_contact_page(page, relative)
         page = add_topic_path(page, relative)
         page = add_accessibility_foundation(page)
+        page = add_analytics_consent(page)
         target.write_text(page, encoding="utf-8")
 
     # Sitemap from the same config: no manual sitemap maintenance.
