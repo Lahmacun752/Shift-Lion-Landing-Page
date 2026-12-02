@@ -51,21 +51,21 @@ SEO_TITLES = {
     "feiertagszuschlag-rechner.html": "Feiertagszuschlag-Rechner bei Nachtschicht | Shift Lion",
     "nachtzuschlag-rechner.html": "Nachtzuschlag-Rechner: Nachtstunden berechnen | Shift Lion",
     "stundenlohn-rechner.html": "Stundenlohn-Rechner: Gehalt umrechnen | Shift Lion",
-    "schichten-vergleichen.html": "Schichten vergleichen & gemeinsame freie Tage finden | Shift Lion",
-    "schichtplaner-online.html": "Schichtplaner online: Monats- & Jahresplan erstellen | Shift Lion",
-    "schichtzulagen-rechner.html": "Schichtzulagen Rechner online 2026 | Shift Lion",
-    "schichtplaner.html": "Schichtplaner-App für den persönlichen Schichtkalender | Shift Lion",
-    "dienstplan-app.html": "Dienstplan-App: Arbeitgeberplan persönlich übertragen | Shift Lion",
+    "schichten-vergleichen.html": "Schichtplaner für Paare: freie Tage finden | Shift Lion",
+    "schichtplaner-online.html": "Schichtkalender online erstellen | Shift Lion",
+    "schichtzulagen-rechner.html": "Schichtzulagen Rechner: Zuschläge berechnen | Shift Lion",
+    "schichtplaner.html": "Schichtkalender App für Schichtarbeiter | Shift Lion",
+    "dienstplan-app.html": "Dienstplan-App für den persönlichen Kalender | Shift Lion",
     "en/working-time-calculator.html": "Time Calculator with Breaks | Shift Lion",
     "en/workdays-calculator.html": "Workdays Calculator for Shift Work | Shift Lion",
     "en/holiday-allowance-calculator.html": "Public Holiday Premium Calculator | Shift Lion",
-    "en/night-allowance-calculator.html": "Night Allowance Calculator: Calculate Night Hours | Shift Lion",
+    "en/night-allowance-calculator.html": "Night Shift Allowance Calculator | Shift Lion",
     "en/hourly-wage-calculator.html": "Hourly Wage Converter: Salary to Hourly Pay | Shift Lion",
     "en/compare-shifts.html": "Compare Shifts & Find Shared Days Off | Shift Lion",
-    "en/schichtplaner-online.html": "Free Online Shift Planner & Shift Calendar | Shift Lion",
-    "en/schichtzulagen-rechner.html": "Shift Allowance Calculator: Estimate Shift Premiums | Shift Lion",
+    "en/schichtplaner-online.html": "Shift Calendar Online: Free Shift Planner | Shift Lion",
+    "en/schichtzulagen-rechner.html": "Shift Allowance Calculator | Shift Lion",
     "en/schichtplaner.html": "Personal Shift Calendar App for Shift Workers | Shift Lion",
-    "en/dienstplan-app.html": "Duty Roster App: Transfer Your Employer Schedule | Shift Lion",
+    "en/dienstplan-app.html": "Duty Roster App for Your Personal Calendar | Shift Lion",
 }
 
 SEO_DESCRIPTIONS = {
@@ -93,6 +93,13 @@ SEO_DESCRIPTIONS = {
     "en/schichtzulagen-rechner.html": "Estimate gross shift pay with night, late, Sunday and public holiday allowances using your own hours and premium rates.",
     "en/schichtplaner.html": "Install the Shift Lion Android shift planner for free: plan personal rotations offline without a mandatory account, compare schedules and review estimated pay.",
     "en/dienstplan-app.html": "Transfer the duty roster created by your employer into a personal calendar and add leave, appointments and days off.",
+    "en/schichtarbeit-alltag.html": "Practical ways to organise appointments, recovery and family life around changing early, late and night shifts.",
+    "en/schichtarbeit-beziehung.html": "Protect shared time and communication when partners work different early, late, night or rotating shift schedules.",
+    "en/schichtarbeit-ernaehrung.html": "Plan practical meals, caffeine and recovery around early, late and night shifts without making sleep more difficult.",
+    "en/schichtarbeit-familie.html": "Coordinate childcare, appointments and shared days off when family life has to work around changing shift schedules.",
+    "en/schichtarbeit-fitness.html": "Plan training and recovery around early, late and night shifts with routines that adapt to your real schedule.",
+    "en/schichtarbeit-schlaf.html": "Build better sleep routines around early, late and night shifts, including light, caffeine and daytime recovery.",
+    "en/schichtarbeit-stress.html": "Recognise shift-work stress early and use clearer schedules, recovery blocks and communication to regain control.",
 }
 
 LANGUAGE_PAIRS = {
@@ -528,6 +535,8 @@ def optimize_content_images(text):
         replacement, width, height = image
         new_source = source.group(1)[:-len(filename)] + replacement
         tag = tag[:source.start(1)] + new_source + tag[source.end(1):]
+        if filename == "Shift-Lion-Logo-groß.png" and not re.search(r'\salt=["\']', tag, re.I):
+            tag = add_attributes(tag, 'alt="Shift Lion"')
         if not re.search(r'\swidth=["\']', tag, re.I):
             tag = add_attributes(tag, f'width="{width}" height="{height}"')
         if not re.search(r'\sdecoding=["\']', tag, re.I):
@@ -593,7 +602,7 @@ gtag('consent','default',{{
   ad_user_data:'denied',
   ad_personalization:'denied'
 }});
-</script><link rel="stylesheet" href="/analytics-consent.css?v=4"><script defer src="/analytics-consent.js?v=4" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>'''
+</script><link rel="stylesheet" href="/analytics-consent.css?v=5"><script defer src="/analytics-consent.js?v=5" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>'''
     text = re.sub(
         r"</head>",
         consent_bootstrap + "</head>",

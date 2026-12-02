@@ -9,8 +9,8 @@
   const copy = isEnglish ? {
     title: 'Cookies on Shift Lion',
     text: 'With your permission, we use Google Analytics to understand page visits, calculator usage and Google Play clicks. Calculator inputs, salary values and personal data entered into tools are never included in our analytics events.',
-    accept: 'Accept cookies',
-    reject: 'No, necessary only',
+    accept: 'Accept Google Analytics',
+    reject: 'Reject',
     withdraw: 'Withdraw consent',
     settings: 'Cookie settings',
     details: 'Privacy',
@@ -20,8 +20,8 @@
   } : {
     title: 'Cookies bei Shift Lion',
     text: 'Mit deiner Zustimmung verwenden wir Google Analytics, um Seitenaufrufe, die Nutzung der Rechner und Klicks zu Google Play zu verstehen. Eingaben in Rechner, Lohnwerte und dort eingegebene personenbezogene Daten werden niemals in Analytics-Ereignisse übernommen.',
-    accept: 'Cookies akzeptieren',
-    reject: 'Nein, nur notwendige',
+    accept: 'Google Analytics akzeptieren',
+    reject: 'Ablehnen',
     withdraw: 'Einwilligung widerrufen',
     settings: 'Cookie-Einstellungen',
     details: 'Datenschutz',
