@@ -7,21 +7,25 @@
   const isEnglish = (document.documentElement.lang || 'de').toLowerCase().startsWith('en');
   const isPrivacyPage = /^\/(?:datenschutz\.html|en\/privacy\.html)\/?$/i.test(location.pathname);
   const copy = isEnglish ? {
-    title: 'Your privacy settings',
+    title: 'Statistics cookies',
     text: 'With your permission, we use Google Analytics to understand page visits, calculator usage and Google Play clicks. Calculator inputs, salary values and personal data entered into tools are never included in our analytics events.',
-    accept: 'Allow statistics',
-    reject: 'Reject statistics',
-    withdraw: 'Withdraw statistics consent',
+    accept: 'Accept statistics cookies',
+    reject: 'Necessary cookies only',
+    withdraw: 'Withdraw consent',
     settings: 'Cookie settings',
-    privacy: 'Privacy policy'
+    details: 'Google Analytics details',
+    detailsText: '<strong>Provider:</strong> Google Ireland Limited. <strong>Purpose:</strong> anonymous usage statistics for improving this website. <strong>Data:</strong> pages viewed, device/browser information, approximate location and the tracked actions described above; never calculator entries, salary values or names. Google Analytics sets first-party cookies containing a random identifier. For visitors in the EU, Google says IP addresses are discarded before they are logged. Data may be processed by Google in the USA. The legal basis is your voluntary consent, which you can withdraw at any time using “Cookie settings”.',
+    fullPrivacy: 'Full privacy policy'
   } : {
-    title: 'Deine Datenschutzeinstellungen',
+    title: 'Statistik-Cookies',
     text: 'Mit deiner Zustimmung verwenden wir Google Analytics, um Seitenaufrufe, die Nutzung der Rechner und Klicks zu Google Play zu verstehen. Eingaben in Rechner, Lohnwerte und dort eingegebene personenbezogene Daten werden niemals in Analytics-Ereignisse übernommen.',
-    accept: 'Statistik erlauben',
-    reject: 'Statistik ablehnen',
-    withdraw: 'Statistik-Einwilligung widerrufen',
+    accept: 'Statistik-Cookies akzeptieren',
+    reject: 'Nur notwendige Cookies',
+    withdraw: 'Einwilligung widerrufen',
     settings: 'Cookie-Einstellungen',
-    privacy: 'Datenschutzerklärung'
+    details: 'Details zu Google Analytics',
+    detailsText: '<strong>Anbieter:</strong> Google Ireland Limited. <strong>Zweck:</strong> anonyme Nutzungsstatistiken zur Verbesserung dieser Website. <strong>Daten:</strong> besuchte Seiten, Geräte-/Browserinformationen, ungefährer Standort und die oben genannten Aktionen; niemals Rechnereingaben, Lohnwerte oder Namen. Google Analytics setzt Erstanbieter-Cookies mit einer zufälligen Kennung. Laut Google werden IP-Adressen von Besuchern aus der EU verworfen, bevor sie protokolliert werden. Daten können durch Google in den USA verarbeitet werden. Rechtsgrundlage ist deine freiwillige Einwilligung, die du jederzeit über „Cookie-Einstellungen“ widerrufen kannst.',
+    fullPrivacy: 'Vollständige Datenschutzerklärung'
   };
 
   let choice = null;
@@ -127,7 +131,7 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-modal', 'true');
     banner.setAttribute('aria-labelledby', 'consent-title');
-    banner.innerHTML = `<div class="consent-card"><h2 id="consent-title">${copy.title}</h2><p>${copy.text}</p><a href="${isEnglish ? '/en/privacy.html' : '/datenschutz.html'}">${copy.privacy}</a><div class="consent-actions"><button type="button" data-consent="denied"></button><button type="button" data-consent="granted">${copy.accept}</button></div></div>`;
+    banner.innerHTML = `<div class="consent-card"><h2 id="consent-title">${copy.title}</h2><p>${copy.text}</p><button class="consent-details-toggle" type="button" aria-expanded="false" aria-controls="consent-details">${copy.details}</button><div class="consent-details" id="consent-details" hidden><p>${copy.detailsText}</p><a href="${isEnglish ? '/en/privacy.html#google-analytics' : '/datenschutz.html#google-analytics'}">${copy.fullPrivacy}</a></div><div class="consent-actions"><button type="button" data-consent="denied"></button><button type="button" data-consent="granted">${copy.accept}</button></div></div>`;
     document.body.append(banner);
 
     const settings = document.createElement('button');
@@ -138,7 +142,9 @@
     document.body.append(settings);
 
     const rejectButton = banner.querySelector('[data-consent="denied"]');
-    const privacyLink = banner.querySelector('a[href]');
+    const detailsToggle = banner.querySelector('.consent-details-toggle');
+    const details = banner.querySelector('.consent-details');
+    const privacyLink = banner.querySelector('.consent-details a[href]');
     const updateRejectLabel = () => { rejectButton.textContent = choice === 'granted' ? copy.withdraw : copy.reject; };
     const show = () => { updateRejectLabel(); banner.hidden = false; document.body.classList.add('consent-open'); banner.querySelector('button')?.focus(); };
     const hide = () => { banner.hidden = true; document.body.classList.remove('consent-open'); settings.focus({preventScroll:true}); };
@@ -156,6 +162,11 @@
       clearAnalyticsCookies();
       hide();
       if (wasGranted && googleTagRequested) setTimeout(() => location.reload(), 150);
+    });
+    detailsToggle?.addEventListener('click', () => {
+      const expanded = detailsToggle.getAttribute('aria-expanded') === 'true';
+      detailsToggle.setAttribute('aria-expanded', String(!expanded));
+      details.hidden = expanded;
     });
     privacyLink?.addEventListener('click', () => {
       banner.hidden = true;
