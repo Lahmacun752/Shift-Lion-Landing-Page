@@ -65,6 +65,7 @@ OpenSEO crawled 50 of 88 discoverable URLs before the free crawl limit stopped t
 - Added Contact, Privacy and Legal notice links to both German and English shift-allowance calculator footers.
 - Fixed the English localization pass so translating the label `Kontakt` to `Contact` cannot mutate the stable `/kontakt.html` URL.
 - Replaced the overly tall homepage poster with the matching in-app statistics visual in German and English, constrained it to a responsive 9:16 frame and verified that its rendered dimensions preserve the source proportions without stretching.
+- Aligned the generated monthly shift-pay, break, rest-period and leave calculator titles and H1 headings with their primary German and English search intents while preserving every existing URL and calculator function.
 - Rebuilt all pages and reran internal-link and metadata validation successfully.
 
 ## Keyword-to-URL map

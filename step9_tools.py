@@ -2,16 +2,16 @@ import html
 
 
 TOOLS = {
-    "monats-schichtlohn-rechner.html": ("monthly-pay", "Monats-Schichtlohnrechner", "Berechne Grundlohn und Zuschläge für Früh-, Spät-, Nacht-, Sonn- und Feiertagsschichten.", "en/monthly-shift-pay-calculator.html"),
-    "pausenrechner.html": ("break", "Pausenrechner nach Arbeitszeit", "Ermittle die gesetzliche Mindestpause nach der eingegebenen Arbeitszeit.", "en/break-calculator.html"),
+    "monats-schichtlohn-rechner.html": ("monthly-pay", "Schichtlohn berechnen: Monatsrechner", "Berechne Grundlohn und Zuschläge für Früh-, Spät-, Nacht-, Sonn- und Feiertagsschichten.", "en/monthly-shift-pay-calculator.html"),
+    "pausenrechner.html": ("break", "Arbeitspause berechnen: Pausenrechner", "Ermittle die gesetzliche Mindestpause nach der eingegebenen Arbeitszeit.", "en/break-calculator.html"),
     "sonntagszuschlag-rechner.html": ("sunday", "Sonntagszuschlag-Rechner", "Berechne Grundlohn, individuellen Sonntagszuschlag und Bruttosumme.", "en/sunday-allowance-calculator.html"),
-    "ruhezeit-rechner.html": ("rest", "Ruhezeitrechner zwischen Schichten", "Prüfe den zeitlichen Abstand zwischen zwei Schichten und vergleiche ihn mit elf Stunden.", "en/rest-period-calculator.html"),
-    "urlaubsanspruch-rechner.html": ("leave", "Urlaubsanspruch-Rechner", "Rechne einen Jahresurlaubsanspruch auf Teilzeit- oder Schichtarbeitstage um.", "en/leave-entitlement-calculator.html"),
-    "en/monthly-shift-pay-calculator.html": ("monthly-pay", "Monthly Shift Pay Calculator", "Estimate base pay and premiums for early, late, night, Sunday and public-holiday shifts.", "monats-schichtlohn-rechner.html"),
-    "en/break-calculator.html": ("break", "Break Calculator by Working Time", "Estimate the statutory minimum break under the German Working Time Act.", "pausenrechner.html"),
+    "ruhezeit-rechner.html": ("rest", "Ruhezeit zwischen Schichten berechnen", "Prüfe den zeitlichen Abstand zwischen zwei Schichten und vergleiche ihn mit elf Stunden.", "en/rest-period-calculator.html"),
+    "urlaubsanspruch-rechner.html": ("leave", "Urlaub bei Schichtarbeit berechnen", "Rechne einen Jahresurlaubsanspruch auf Teilzeit- oder Schichtarbeitstage um.", "en/leave-entitlement-calculator.html"),
+    "en/monthly-shift-pay-calculator.html": ("monthly-pay", "Shift Pay Calculator: Monthly Estimate", "Estimate base pay and premiums for early, late, night, Sunday and public-holiday shifts.", "monats-schichtlohn-rechner.html"),
+    "en/break-calculator.html": ("break", "Work Break Calculator", "Estimate the statutory minimum break under the German Working Time Act.", "pausenrechner.html"),
     "en/sunday-allowance-calculator.html": ("sunday", "Sunday Allowance Calculator", "Calculate base pay, your individual Sunday allowance and gross total.", "sonntagszuschlag-rechner.html"),
     "en/rest-period-calculator.html": ("rest", "Rest Period Calculator Between Shifts", "Check the time between two shifts against the general eleven-hour rule in Germany.", "ruhezeit-rechner.html"),
-    "en/leave-entitlement-calculator.html": ("leave", "Leave Entitlement Calculator", "Convert annual leave to your part-time or shift-work schedule.", "urlaubsanspruch-rechner.html"),
+    "en/leave-entitlement-calculator.html": ("leave", "Annual Leave Calculator for Shift Work", "Convert annual leave to your part-time or shift-work schedule.", "urlaubsanspruch-rechner.html"),
 }
 
 
