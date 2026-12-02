@@ -7,25 +7,27 @@
   const isEnglish = (document.documentElement.lang || 'de').toLowerCase().startsWith('en');
   const isPrivacyPage = /^\/(?:datenschutz\.html|en\/privacy\.html)\/?$/i.test(location.pathname);
   const copy = isEnglish ? {
-    title: 'Statistics cookies',
+    title: 'Cookies on Shift Lion',
     text: 'With your permission, we use Google Analytics to understand page visits, calculator usage and Google Play clicks. Calculator inputs, salary values and personal data entered into tools are never included in our analytics events.',
-    accept: 'Accept statistics cookies',
-    reject: 'Necessary cookies only',
+    accept: 'Accept cookies',
+    reject: 'No, necessary only',
     withdraw: 'Withdraw consent',
     settings: 'Cookie settings',
-    details: 'Google Analytics details',
-    detailsText: '<strong>Provider:</strong> Google Ireland Limited. <strong>Purpose:</strong> anonymous usage statistics for improving this website. <strong>Data:</strong> pages viewed, device/browser information, approximate location and the tracked actions described above; never calculator entries, salary values or names. Google Analytics sets first-party cookies containing a random identifier. For visitors in the EU, Google says IP addresses are discarded before they are logged. Data may be processed by Google in the USA. The legal basis is your voluntary consent, which you can withdraw at any time using “Cookie settings”.',
-    fullPrivacy: 'Full privacy policy'
+    details: 'Privacy',
+    detailsTitle: 'Privacy information for Google Analytics',
+    detailsText: '<p>We use Google Analytics 4 (measurement ID G-340H6NWJ19), provided by Google, only after you accept cookies. Before consent, the Google tag is not loaded and no Analytics request is sent. Advertising storage, advertising user data and ad personalisation remain disabled.</p><p>After consent, Google Analytics can process page views, device and browser information, approximate location derived from the connection, Google Play clicks and calculator-use events. Calculator events contain only the tool identifier and action; entered wages, working hours, names, email addresses and other calculator inputs are never sent.</p><p>You can decline cookies and later change or withdraw your choice using “Cookie settings”. On withdrawal, accessible Analytics cookies are deleted and no further Analytics events are sent.</p>',
+    back: 'Back'
   } : {
-    title: 'Statistik-Cookies',
+    title: 'Cookies bei Shift Lion',
     text: 'Mit deiner Zustimmung verwenden wir Google Analytics, um Seitenaufrufe, die Nutzung der Rechner und Klicks zu Google Play zu verstehen. Eingaben in Rechner, Lohnwerte und dort eingegebene personenbezogene Daten werden niemals in Analytics-Ereignisse übernommen.',
-    accept: 'Statistik-Cookies akzeptieren',
-    reject: 'Nur notwendige Cookies',
+    accept: 'Cookies akzeptieren',
+    reject: 'Nein, nur notwendige',
     withdraw: 'Einwilligung widerrufen',
     settings: 'Cookie-Einstellungen',
-    details: 'Details zu Google Analytics',
-    detailsText: '<strong>Anbieter:</strong> Google Ireland Limited. <strong>Zweck:</strong> anonyme Nutzungsstatistiken zur Verbesserung dieser Website. <strong>Daten:</strong> besuchte Seiten, Geräte-/Browserinformationen, ungefährer Standort und die oben genannten Aktionen; niemals Rechnereingaben, Lohnwerte oder Namen. Google Analytics setzt Erstanbieter-Cookies mit einer zufälligen Kennung. Laut Google werden IP-Adressen von Besuchern aus der EU verworfen, bevor sie protokolliert werden. Daten können durch Google in den USA verarbeitet werden. Rechtsgrundlage ist deine freiwillige Einwilligung, die du jederzeit über „Cookie-Einstellungen“ widerrufen kannst.',
-    fullPrivacy: 'Vollständige Datenschutzerklärung'
+    details: 'Datenschutz',
+    detailsTitle: 'Datenschutz zu Google Analytics',
+    detailsText: '<p>Wir verwenden Google Analytics 4 mit der Mess-ID G-340H6NWJ19 ausschließlich, nachdem du Cookies akzeptiert hast. Anbieter ist Google. Vor der Einwilligung wird das Google-Tag nicht geladen und es wird keine Analytics-Anfrage gesendet. Werbespeicher, Werbenutzerdaten und Anzeigenpersonalisierung bleiben deaktiviert.</p><p>Nach der Einwilligung kann Google Analytics Seitenaufrufe, Geräte- und Browserinformationen, einen aus der Verbindung abgeleiteten ungefähren Standort, Klicks zum Google Play Store und die Nutzung der Online-Rechner verarbeiten. Rechner-Ereignisse enthalten ausschließlich die Kennung des Tools und die ausgeführte Aktion. Eingegebene Löhne, Arbeitszeiten, Namen, E-Mail-Adressen oder andere Rechner-Eingaben werden nicht übertragen.</p><p>Du kannst Cookies ablehnen und deine Auswahl jederzeit über „Cookie-Einstellungen“ ändern oder widerrufen. Beim Widerruf werden technisch zugängliche Analytics-Cookies gelöscht und keine weiteren Analytics-Ereignisse gesendet.</p>',
+    back: 'Zurück'
   };
 
   let choice = null;
@@ -131,7 +133,7 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-modal', 'true');
     banner.setAttribute('aria-labelledby', 'consent-title');
-    banner.innerHTML = `<div class="consent-card"><h2 id="consent-title">${copy.title}</h2><p>${copy.text}</p><button class="consent-details-toggle" type="button" aria-expanded="false" aria-controls="consent-details">${copy.details}</button><div class="consent-details" id="consent-details" hidden><p>${copy.detailsText}</p><a href="${isEnglish ? '/en/privacy.html#google-analytics' : '/datenschutz.html#google-analytics'}">${copy.fullPrivacy}</a></div><div class="consent-actions"><button type="button" data-consent="denied"></button><button type="button" data-consent="granted">${copy.accept}</button></div></div>`;
+    banner.innerHTML = `<div class="consent-card"><div class="consent-overview"><h2 id="consent-title">${copy.title}</h2><p>${copy.text}</p><button class="consent-details-toggle" type="button">${copy.details}</button></div><div class="consent-details" hidden><button class="consent-details-toggle consent-back" type="button">← ${copy.back}</button><h2>${copy.detailsTitle}</h2>${copy.detailsText}</div><div class="consent-actions"><button type="button" data-consent="denied"></button><button type="button" data-consent="granted">${copy.accept}</button></div></div>`;
     document.body.append(banner);
 
     const settings = document.createElement('button');
@@ -144,9 +146,10 @@
     const rejectButton = banner.querySelector('[data-consent="denied"]');
     const detailsToggle = banner.querySelector('.consent-details-toggle');
     const details = banner.querySelector('.consent-details');
-    const privacyLink = banner.querySelector('.consent-details a[href]');
+    const overview = banner.querySelector('.consent-overview');
+    const backButton = banner.querySelector('.consent-back');
     const updateRejectLabel = () => { rejectButton.textContent = choice === 'granted' ? copy.withdraw : copy.reject; };
-    const show = () => { updateRejectLabel(); banner.hidden = false; document.body.classList.add('consent-open'); banner.querySelector('button')?.focus(); };
+    const show = () => { updateRejectLabel(); overview.hidden = false; details.hidden = true; banner.hidden = false; document.body.classList.add('consent-open'); banner.querySelector('button')?.focus(); };
     const hide = () => { banner.hidden = true; document.body.classList.remove('consent-open'); settings.focus({preventScroll:true}); };
 
     banner.querySelector('[data-consent="granted"]').addEventListener('click', () => {
@@ -164,13 +167,14 @@
       if (wasGranted && googleTagRequested) setTimeout(() => location.reload(), 150);
     });
     detailsToggle?.addEventListener('click', () => {
-      const expanded = detailsToggle.getAttribute('aria-expanded') === 'true';
-      detailsToggle.setAttribute('aria-expanded', String(!expanded));
-      details.hidden = expanded;
+      overview.hidden = true;
+      details.hidden = false;
+      backButton.focus();
     });
-    privacyLink?.addEventListener('click', () => {
-      banner.hidden = true;
-      document.body.classList.remove('consent-open');
+    backButton?.addEventListener('click', () => {
+      details.hidden = true;
+      overview.hidden = false;
+      detailsToggle.focus();
     });
     settings.addEventListener('click', show);
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !banner.hidden && choice) hide(); });
