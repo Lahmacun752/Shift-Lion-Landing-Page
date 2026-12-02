@@ -5,6 +5,7 @@
   const measurementId = 'G-340H6NWJ19';
   const storageKey = 'shiftlion:statistics-consent:v1';
   const isEnglish = (document.documentElement.lang || 'de').toLowerCase().startsWith('en');
+  const isPrivacyPage = /^\/(?:datenschutz\.html|en\/privacy\.html)\/?$/i.test(location.pathname);
   const copy = isEnglish ? {
     title: 'Your privacy settings',
     text: 'With your permission, we use Google Analytics to understand page visits, calculator usage and Google Play clicks. Calculator inputs, salary values and personal data entered into tools are never included in our analytics events.',
@@ -137,6 +138,7 @@
     document.body.append(settings);
 
     const rejectButton = banner.querySelector('[data-consent="denied"]');
+    const privacyLink = banner.querySelector('a[href]');
     const updateRejectLabel = () => { rejectButton.textContent = choice === 'granted' ? copy.withdraw : copy.reject; };
     const show = () => { updateRejectLabel(); banner.hidden = false; document.body.classList.add('consent-open'); banner.querySelector('button')?.focus(); };
     const hide = () => { banner.hidden = true; document.body.classList.remove('consent-open'); settings.focus({preventScroll:true}); };
@@ -155,10 +157,14 @@
       hide();
       if (wasGranted && googleTagRequested) setTimeout(() => location.reload(), 150);
     });
+    privacyLink?.addEventListener('click', () => {
+      banner.hidden = true;
+      document.body.classList.remove('consent-open');
+    });
     settings.addEventListener('click', show);
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !banner.hidden && choice) hide(); });
 
-    if (choice) banner.hidden = true;
+    if (choice || isPrivacyPage) banner.hidden = true;
     else show();
   };
 
