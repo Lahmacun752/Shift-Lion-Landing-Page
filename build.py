@@ -593,7 +593,7 @@ gtag('consent','default',{{
   ad_user_data:'denied',
   ad_personalization:'denied'
 }});
-</script><link rel="stylesheet" href="/analytics-consent.css?v=1"><script defer src="/analytics-consent.js?v=1" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>'''
+</script><link rel="stylesheet" href="/analytics-consent.css?v=4"><script defer src="/analytics-consent.js?v=4" data-measurement-id="{GA4_MEASUREMENT_ID}"></script>'''
     text = re.sub(
         r"</head>",
         consent_bootstrap + "</head>",
