@@ -58,6 +58,15 @@ OpenSEO crawled 50 of 88 discoverable URLs before the free crawl limit stopped t
 | `/schichtplaner.html` | Persönlicher Schichtkalender | Schichtkalender App für Schichtarbeiter | Schichtkalender App |
 | `/schichten-vergleichen.html` | Schichten vergleichen | Schichtplaner für Paare: freie Tage finden | Schichtplaner für Paare |
 
+### Follow-up after first production release
+
+- Published the optimized one-page homepage and verified it on `shiftlion.app`.
+- Removed the stale year `2026` from the shift-allowance calculator's source title, Open Graph title and `WebApplication` name so all machine-readable names match the visible evergreen title.
+- Added Contact, Privacy and Legal notice links to both German and English shift-allowance calculator footers.
+- Fixed the English localization pass so translating the label `Kontakt` to `Contact` cannot mutate the stable `/kontakt.html` URL.
+- Replaced the overly tall homepage poster with the matching in-app statistics visual in German and English, constrained it to a responsive 9:16 frame and verified that its rendered dimensions preserve the source proportions without stretching.
+- Rebuilt all pages and reran internal-link and metadata validation successfully.
+
 ## Keyword-to-URL map
 
 ### German

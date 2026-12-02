@@ -1379,6 +1379,8 @@ def localize_english_allowance_calculator(text, rel):
     text = text.replace("40 Night hours × 20 € × 25 % = 200 € Night premium.", "40 night hours × €20 × 25% = €200 night premium.")
     text = text.replace("Does this calculate take-home pay?", "Does the calculator estimate take-home pay?")
     text = text.replace('>Rechner</a>', '>Calculator</a>')
+    # Text localization must never alter stable public URLs.
+    text = text.replace('/Contact.html', '/kontakt.html')
     text = text.replace('"Kostenloser Online-Rechner für Schichtzulagen und Zuschläge."', '"Free online calculator for shift premiums using your own hours and rates."')
     text = text.replace('"de-DE"', '"en-IE"')
     return text
