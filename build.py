@@ -1412,6 +1412,7 @@ def build():
         text = remove_unpublished_legal_links(text)
         text = re.sub(r'/workdays-calculator\.js(?:\?v=\d+)?"', '/workdays-calculator.js?v=9"', text)
         text = re.sub(r'/night-allowance-calculator\.js(?:\?v=\d+)?"', '/night-allowance-calculator.js?v=6"', text)
+        text = re.sub(r'/new-calculators\.js(?:\?v=\d+)?"', '/new-calculators.js?v=3"', text)
         text = re.sub(r'/calculator-tools\.css(?:\?v=\d+)?"', '/calculator-tools.css?v=6"', text)
         text = re.sub(r'/tool-hub\.js(?:\?v=\d+)?"', '/tool-hub.js?v=10"', text)
         if source.name in TOOL_PAGES or (
@@ -1495,6 +1496,7 @@ def build():
         page = add_topic_path(page, relative)
         page = add_accessibility_foundation(page)
         page = add_analytics_consent(page)
+        page = re.sub(r'/new-calculators\.js(?:\?v=\d+)?"', '/new-calculators.js?v=3"', page)
         target.write_text(page, encoding="utf-8")
 
     # Sitemap from the same config: no manual sitemap maintenance.
