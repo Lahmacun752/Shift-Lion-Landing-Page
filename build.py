@@ -247,11 +247,11 @@ TOOL_GUIDES.update({
         "related": [("Arbeitszeit mit Pause berechnen", "/arbeitszeitrechner.html"), ("Ruhezeit zwischen Schichten prüfen", "/ruhezeit-rechner.html"), ("Ratgeber zu Arbeitszeit und Pausen", "/arbeitszeit-mit-pause-berechnen.html")],
     },
     "sonntagszuschlag-rechner.html": {
-        "what": "Der Rechner multipliziert deine Sonntagsstunden mit dem Stundenlohn und einem frei wählbaren Zuschlagssatz. Grundlohn, Zuschlag und Bruttosumme werden getrennt ausgewiesen.",
-        "example": "8 Sonntagsstunden zu 20 € ergeben 160 € Grundlohn. Bei 50 % Zuschlag kommen 80 € hinzu; die geschätzte Bruttosumme beträgt 240 €.",
-        "formula": "Sonntagsstunden × Stundenlohn = Grundlohn. Grundlohn × Zuschlagssatz = Sonntagszuschlag. Beide Beträge zusammen ergeben die Bruttosumme.",
+        "what": "Der Rechner ermittelt aus Datum, Beginn, Ende und Pause automatisch die bezahlten Sonntagsstunden. Grundlohn, Sonntagszuschlag, optionaler Nachtzuschlag und Bruttosumme werden getrennt ausgewiesen.",
+        "example": "Eine Sonntagsschicht von 08:00 bis 16:00 Uhr mit 30 Minuten unbezahlter Pause enthält 7:30 bezahlte Sonntagsstunden. Bei 20 € Stundenlohn und 50 % Zuschlag ergeben sich 150 € Grundlohn plus 75 € Sonntagszuschlag.",
+        "formula": "Bezahlte Schichtstunden × Stundenlohn = Grundlohn. Tatsächliche Sonntagsstunden × Stundenlohn × Satz = Sonntagszuschlag. Eine Pause wird anhand ihres Beginns dem richtigen Zeitraum zugeordnet.",
         "limits": "Ein Sonntagszuschlag ist nicht automatisch in jeder Höhe gesetzlich garantiert. Anspruch, Satz, Ersatzruhetag und steuerliche Behandlung richten sich nach den geltenden Vereinbarungen und Vorschriften.",
-        "faqs": [("Kann ich meinen eigenen Prozentsatz verwenden?", "Ja. Trage den Satz aus Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung ein."), ("Ist der Zuschlag automatisch steuerfrei?", "Nein. Der Rechner nimmt keine steuerliche Prüfung vor und zeigt lediglich Bruttowerte."), ("Wie behandle ich unbezahlte Pausen?", "Trage nur die tatsächlich vergüteten Sonntagsstunden ein."), ("Kann zusätzlich ein Nachtzuschlag gelten?", "Das ist möglich, hängt aber von den für dich geltenden Regeln zur Kombination von Zuschlägen ab.")],
+        "faqs": [("Kann ich meinen eigenen Prozentsatz verwenden?", "Ja. Trage den Satz aus Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung ein."), ("Ist der Zuschlag automatisch steuerfrei?", "Nein. Der Rechner nimmt keine steuerliche Prüfung vor und zeigt lediglich Bruttowerte."), ("Wie wird eine unbezahlte Pause berücksichtigt?", "Gib Beginn und Dauer der Pause an. Der Rechner zieht sie dann von den tatsächlich betroffenen Sonntags- oder Nachtstunden ab."), ("Kann zusätzlich ein Nachtzuschlag gelten?", "Ja, der Rechner kann Nachtstunden in einem frei wählbaren Zeitfenster ausweisen. Ob Zuschläge kombiniert werden dürfen, hängt von den geltenden Vereinbarungen ab.")],
         "related": [("Alle Schichtzulagen berechnen", "/schichtzulagen-rechner.html"), ("Nachtzuschlag berechnen", "/nachtzuschlag-rechner.html"), ("Monatlichen Schichtlohn schätzen", "/monats-schichtlohn-rechner.html")],
     },
     "ruhezeit-rechner.html": {
@@ -287,11 +287,11 @@ TOOL_GUIDES.update({
         "related": [("Calculate working time and breaks", "/en/working-time-calculator.html"), ("Check rest time between shifts", "/en/rest-period-calculator.html"), ("Read the working-time guide", "/en/calculate-working-time-with-break.html")],
     },
     "en/sunday-allowance-calculator.html": {
-        "what": "The calculator multiplies paid Sunday hours by hourly wage and your own premium rate, showing base pay, Sunday premium and estimated gross total separately.",
-        "example": "Eight Sunday hours at €20 produce €160 base pay. A 50% premium adds €80, resulting in an estimated €240 gross total.",
-        "formula": "Sunday hours × hourly wage = base pay. Base pay × premium rate = Sunday premium. Adding both values gives the estimated gross total.",
+        "what": "The calculator uses the shift date, start, end and unpaid break to find paid Sunday hours automatically. It separates base pay, Sunday premium, optional night premium and estimated gross total.",
+        "example": "A Sunday shift from 08:00 to 16:00 with a 30-minute unpaid break contains 7 hours 30 minutes of paid Sunday work. At €20 and 50%, that is €150 base pay plus a €75 Sunday premium.",
+        "formula": "Paid shift hours × hourly wage = base pay. Actual Sunday hours × hourly wage × rate = Sunday premium. The entered break is assigned to the interval in which it occurs.",
         "limits": "A Sunday premium is not automatically guaranteed at a particular rate. Entitlement, compensatory rest and tax treatment depend on the applicable rules.",
-        "faqs": [("Can I use my own percentage?", "Yes. Enter the rate from your contract, collective agreement or company policy."), ("Is the premium automatically tax-free?", "No. The calculator does not assess tax treatment and displays gross values only."), ("How should unpaid breaks be handled?", "Enter only the Sunday hours that are actually paid."), ("Can a night premium apply as well?", "Possibly, but whether premiums may be combined depends on your applicable agreement.")],
+        "faqs": [("Can I use my own percentage?", "Yes. Enter the rate from your contract, collective agreement or company policy."), ("Is the premium automatically tax-free?", "No. The calculator does not assess tax treatment and displays gross values only."), ("How is an unpaid break handled?", "Enter its start and duration. The calculator subtracts it from the Sunday or night interval in which it occurs."), ("Can a night premium apply as well?", "The tool can show night hours for an editable night window. Whether premiums may be combined depends on the rules that apply to you.")],
         "related": [("Calculate all shift premiums", "/en/schichtzulagen-rechner.html"), ("Calculate a night premium", "/en/night-allowance-calculator.html"), ("Estimate monthly shift pay", "/en/monthly-shift-pay-calculator.html")],
     },
     "en/leave-entitlement-calculator.html": {
