@@ -60,6 +60,13 @@
     return minutes;
   }
 
+  function recurringWindowMinutesForDateKeys(start,end,windowStart,windowEnd,dateKeys){
+    const wanted=new Set(dateKeys||[]);let cursor=new Date(start.getFullYear(),start.getMonth(),start.getDate()),minutes=0;
+    while(cursor<end){const boundary=nextMidnight(cursor),key=`${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}-${String(cursor.getDate()).padStart(2,'0')}`;
+      if(wanted.has(key)){const from=new Date(Math.max(start,cursor)),to=new Date(Math.min(end,boundary));minutes+=recurringWindowMinutes(from,to,windowStart,windowEnd)}cursor=boundary}
+    return minutes;
+  }
+
   function calculateShift(options) {
     const start = parseDateTime(options.date, options.start);
     let end = parseDateTime(options.date, options.end);
@@ -89,6 +96,8 @@
     const nightBreak = breakStart ? recurringWindowMinutes(breakStart, breakEnd, options.nightStart || '22:00', options.nightEnd || '06:00') : 0;
     const holidayGross = intervalMinutesForDateKeys(start,end,options.holidayDates);
     const holidayBreak = breakStart ? intervalMinutesForDateKeys(breakStart,breakEnd,options.holidayDates) : 0;
+    const nightHolidayGross=recurringWindowMinutesForDateKeys(start,end,options.nightStart||'22:00',options.nightEnd||'06:00',options.holidayDates);
+    const nightHolidayBreak=breakStart?recurringWindowMinutesForDateKeys(breakStart,breakEnd,options.nightStart||'22:00',options.nightEnd||'06:00',options.holidayDates):0;
 
     return {
       start,
@@ -98,9 +107,10 @@
       sundayMinutes: Math.max(0, sundayGross - sundayBreak),
       nightMinutes: Math.max(0, nightGross - nightBreak),
       holidayMinutes: Math.max(0, holidayGross - holidayBreak),
+      nightHolidayMinutes:Math.max(0,nightHolidayGross-nightHolidayBreak),
       breakMinutes,
     };
   }
 
-  return { calculateShift, intervalMinutesForWeekday, intervalMinutesForDateKeys, overlapMinutes, recurringWindowMinutes };
+  return { calculateShift, intervalMinutesForWeekday, intervalMinutesForDateKeys, overlapMinutes, recurringWindowMinutes, recurringWindowMinutesForDateKeys };
 });
