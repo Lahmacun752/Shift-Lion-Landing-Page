@@ -126,12 +126,13 @@ Already present and retained:
 - Automatic Sunday-hour calculation from shift date, start, end and the exact position of an unpaid break.
 - Optional night-window calculation inside the Sunday calculator, with separate base pay, Sunday premium and night-premium results.
 - Shared, dependency-free date/time overlap logic with tests for overnight shifts, Sunday boundaries, breaks and year changes.
+- Optional automatic single-shift mode in the combined shift-allowance calculator. It transfers paid, night, Sunday and manually flagged public-holiday hours into the existing editable gross-pay calculation while retaining the original monthly manual mode.
 
 Not yet implemented because they require a separate tested phase:
 
 - Automatic German state holiday recognition.
 - Legally validated tax-free versus taxable and social-insurance split.
-- Automatic date/time mode for the combined shift-allowance calculator (the shared foundation now exists and is used by the Sunday calculator).
+- Automatic German state-holiday recognition and automatic late-shift-window classification inside the combined allowance calculator.
 - Rotation-driven monthly shift-pay calculation.
 - A standalone interactive `/schichtkalender-2027.html` page.
 
@@ -173,7 +174,7 @@ The tools must continue to distinguish statutory rules, tax limits, collective a
 1. Re-crawl after deployment and compare the title/alt warnings.
 2. Expand short English guide descriptions without creating templated duplicates.
 3. Review each calculator against the keyword-to-URL map and protect existing rankings.
-4. Reuse the new tested date/time overlap logic in the combined allowance, night and public-holiday calculators.
+4. Reuse the new tested date/time overlap logic in the night and public-holiday calculators; the combined allowance calculator now uses it.
 5. Validate German tax and social-insurance rules against current official sources.
 6. Add state holiday recognition only with maintained official data and documented edge cases.
 7. Implement rotation-based monthly pay using existing planner logic.
