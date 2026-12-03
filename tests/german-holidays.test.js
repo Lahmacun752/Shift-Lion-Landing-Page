@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const holidays = require('../static/german-holidays.js');
+const { calculateShift } = require('../static/shift-time-core.js');
+const d = value => new Date(`${value}T12:00:00`);
+assert.equal(holidays.getHoliday(d('2027-03-26'),'NW').name,'Karfreitag');
+assert.equal(holidays.getHoliday(d('2027-03-08'),'BE').name,'Internationaler Frauentag');
+assert.equal(holidays.getHoliday(d('2027-03-08'),'BY'),null);
+assert.equal(holidays.getHoliday(d('2027-09-20'),'TH').name,'Weltkindertag');
+assert.equal(holidays.getHoliday(d('2027-11-17'),'SN').name,'Buß- und Bettag');
+assert.equal(holidays.getHoliday(d('2027-08-15'),'BY'),null);
+assert.equal(holidays.getHoliday(d('2027-08-15'),'BY',{assumptionDay:true}).name,'Mariä Himmelfahrt');
+assert.equal(holidays.getHoliday(d('2027-08-08'),'BY',{augsburg:true}).name,'Augsburger Friedensfest');
+assert.equal(holidays.getHoliday(d('2027-12-24'),'NW'),null);
+let result=calculateShift({date:'2027-10-02',start:'22:00',end:'06:00',breakStart:'02:00',breakMinutes:30,holidayDates:['2027-10-03']});
+assert.equal(result.holidayMinutes,330);
+console.log('german-holidays: all tests passed');

@@ -30,6 +30,19 @@
     return minutes;
   }
 
+  function intervalMinutesForDateKeys(start, end, dateKeys) {
+    const wanted = new Set(dateKeys || []);
+    let cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    let minutes = 0;
+    while (cursor < end) {
+      const boundary = nextMidnight(cursor);
+      const key = `${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}-${String(cursor.getDate()).padStart(2,'0')}`;
+      if (wanted.has(key)) minutes += overlapMinutes(start,end,cursor,boundary);
+      cursor = boundary;
+    }
+    return minutes;
+  }
+
   function recurringWindowMinutes(start, end, windowStart, windowEnd) {
     const startParts = windowStart.split(':').map(Number);
     const endParts = windowEnd.split(':').map(Number);
@@ -74,6 +87,8 @@
     const sundayBreak = breakStart ? intervalMinutesForWeekday(breakStart, breakEnd, 0) : 0;
     const nightGross = recurringWindowMinutes(start, end, options.nightStart || '22:00', options.nightEnd || '06:00');
     const nightBreak = breakStart ? recurringWindowMinutes(breakStart, breakEnd, options.nightStart || '22:00', options.nightEnd || '06:00') : 0;
+    const holidayGross = intervalMinutesForDateKeys(start,end,options.holidayDates);
+    const holidayBreak = breakStart ? intervalMinutesForDateKeys(breakStart,breakEnd,options.holidayDates) : 0;
 
     return {
       start,
@@ -82,9 +97,10 @@
       paidMinutes: grossMinutes - breakMinutes,
       sundayMinutes: Math.max(0, sundayGross - sundayBreak),
       nightMinutes: Math.max(0, nightGross - nightBreak),
+      holidayMinutes: Math.max(0, holidayGross - holidayBreak),
       breakMinutes,
     };
   }
 
-  return { calculateShift, intervalMinutesForWeekday, overlapMinutes, recurringWindowMinutes };
+  return { calculateShift, intervalMinutesForWeekday, intervalMinutesForDateKeys, overlapMinutes, recurringWindowMinutes };
 });
