@@ -35,35 +35,13 @@
   };
   const monthKey=(year,month)=>year*12+month;
   const positiveModulo=(value,divisor)=>((value%divisor)+divisor)%divisor;
-  const easterSunday=year=>{
-    const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31)-1,day=(h+l-7*m+114)%31+1;
-    return Date.UTC(year,month,day);
-  };
-  const nationwideHolidaySet=(from,to)=>{
+  const holidaySet=(from,to,state)=>{
     const dates=new Set();
-    for(let year=new Date(from).getUTCFullYear();year<=new Date(to).getUTCFullYear();year++){
-      [Date.UTC(year,0,1),Date.UTC(year,4,1),Date.UTC(year,9,3),Date.UTC(year,11,25),Date.UTC(year,11,26)].forEach(date=>dates.add(date));
-      const easter=easterSunday(year);[-2,1,39,50].forEach(offset=>dates.add(easter+offset*DAY));
-    }
-    return dates;
-  };
-  const regionalHolidaySet=(from,to,state)=>{
-    const dates=new Set();
-    const add=(year,month,day)=>dates.add(Date.UTC(year,month,day));
-    const addEaster=(year,offset)=>dates.add(easterSunday(year)+offset*DAY);
-    for(let year=new Date(from).getUTCFullYear();year<=new Date(to).getUTCFullYear();year++){
-      if(['BW','BY','ST'].includes(state))add(year,0,6);
-      if(['BW','BY','HE','NW','RP','SL'].includes(state))addEaster(year,60);
-      if(['BW','BY','NW','RP','SL'].includes(state))add(year,10,1);
-      if(['BE','MV'].includes(state))add(year,2,8);
-      if(state==='SL')add(year,7,15);
-      if(state==='BB')addEaster(year,49);
-      if(['BB','HB','HH','MV','NI','SH','SN','ST','TH'].includes(state))add(year,9,31);
-      if(state==='SN'){
-        const nov23=Date.UTC(year,10,23);
-        dates.add(nov23-((new Date(nov23).getUTCDay()+4)%7)*DAY);
-      }
-      if(state==='TH')add(year,8,20);
+    for(let time=from;time<=to;time+=DAY){
+      const utc=new Date(time);
+      const localDate=new Date(utc.getUTCFullYear(),utc.getUTCMonth(),utc.getUTCDate(),12);
+      const holiday=window.GermanHolidays.getHoliday(localDate,state||'NW');
+      if(holiday&&(state||holiday.scope==='nationwide'))dates.add(time);
     }
     return dates;
   };
@@ -224,8 +202,7 @@
     if(custom&&!rotation.length){setError(text.minCycle);clearResults();return}
     setError('');
     hasValidResult=true;
-    const holidays=q('nationwideHolidays').checked?nationwideHolidaySet(start,end):new Set();
-    if(q('nationwideHolidays').checked)regionalHolidaySet(start,end,q('state').value).forEach(date=>holidays.add(date));
+    const holidays=q('nationwideHolidays').checked?holidaySet(start,end,q('state').value):new Set();
     const holidayAsOff=q('nationwideHolidays').checked&&q('holidayTreatment').value==='off';
     let work=0;
     let free=0;
