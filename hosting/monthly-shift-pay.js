@@ -18,6 +18,9 @@
   settings.parentNode.insertBefore(mode, settings);
   settings.parentNode.insertBefore(panel, settings);
   document.querySelector('.calculator .summary').insertAdjacentHTML('beforeend', `<div class="metric"><span>${en ? 'Estimated tax-free premiums' : 'Voraussichtlich steuerfreie Zuschläge'}</span><strong id="monthlyTaxFree">–</strong></div><div class="metric"><span>${en ? 'Estimated taxable premiums' : 'Voraussichtlich steuerpflichtige Zuschläge'}</span><strong id="monthlyTaxable">–</strong></div><div class="metric"><span>${en ? 'Estimated social-insurance-free premiums' : 'Voraussichtlich SV-freie Zuschläge'}</span><strong id="monthlySvFree">–</strong></div><div class="metric"><span>${en ? 'Premiums subject to social insurance' : 'Voraussichtlich SV-pflichtige Zuschläge'}</span><strong id="monthlySvLiable">–</strong></div>`);
+  const categories = en ? {late: 'Late', night: 'Night', sunday: 'Sunday', holiday: 'Public holiday'} : {late: 'Spät', night: 'Nacht', sunday: 'Sonntag', holiday: 'Feiertag'};
+  const detailRows = Object.entries(categories).map(([id, label]) => `<tr><th scope="row">${label}</th><td id="detail-${id}-hours">–</td><td id="detail-${id}-total">–</td><td id="detail-${id}-taxfree">–</td><td id="detail-${id}-taxable">–</td><td id="detail-${id}-svfree">–</td><td id="detail-${id}-svliable">–</td></tr>`).join('');
+  document.querySelector('.calculator .summary').insertAdjacentHTML('afterend', `<section class="monthly-detail" aria-labelledby="monthlyDetailTitle"><h3 id="monthlyDetailTitle">${en ? 'Premium details' : 'Zuschläge im Detail'}</h3><div class="monthly-detail-scroll"><table><thead><tr><th>${en ? 'Type' : 'Art'}</th><th>${en ? 'Hours' : 'Stunden'}</th><th>${en ? 'Total' : 'Betrag'}</th><th>${en ? 'Tax-free' : 'Steuerfrei'}</th><th>${en ? 'Taxable' : 'Steuerpflichtig'}</th><th>${en ? 'SI-free' : 'SV-frei'}</th><th>${en ? 'SI-liable' : 'SV-pflichtig'}</th></tr></thead><tbody>${detailRows}</tbody></table></div></section>`);
   document.querySelector('.calculator .summary').insertAdjacentHTML('afterend', `<p class="monthly-tax-note">${en ? 'Estimate under German Income Tax Act § 3b and Social Insurance Remuneration Ordinance § 1. Tax exemption requires premiums paid in addition to base pay for work actually performed. The tax hourly-wage ceiling is €50; the social-insurance ceiling is €25. Individual payroll treatment may differ.' : 'Schätzung nach § 3b EStG und § 1 SvEV. Steuerfreiheit setzt voraus, dass Zuschläge zusätzlich zum Grundlohn für tatsächlich geleistete Arbeit gezahlt werden. Steuerlich gilt eine Stundenlohngrenze von 50 €, sozialversicherungsrechtlich von 25 €. Die tatsächliche Lohnabrechnung kann abweichen.'} <a href="https://www.gesetze-im-internet.de/estg/__3b.html" target="_blank" rel="noopener">§ 3b EStG</a> · <a href="https://www.gesetze-im-internet.de/svev/__1.html" target="_blank" rel="noopener">§ 1 SvEV</a></p>`);
 
   const hourIds = ['paid', 'late', 'night', 'sunday', 'holiday'];
@@ -48,7 +51,7 @@
       if (!match || !tokens.length || !Number.isFinite(reference.getTime())) throw new Error('invalid');
       const year = Number(match[1]), month = Number(match[2]) - 1, days = new Date(year, month + 1, 0).getDate();
       const totals = {paid: 0, late: 0, night: 0, sunday: 0, holiday: 0, shifts: 0};
-      const taxSegments = [];
+      const taxSegments = [], categorySegments = {late: [], night: [], sunday: [], holiday: []};
       for (let day = 1; day <= days; day += 1) {
         const date = new Date(year, month, day), token = tokenFor(tokens, reference, date);
         if (['-', '–', 'O', 'OFF', 'FREI'].includes(token)) continue;
@@ -67,13 +70,13 @@
         totals.sunday += result.sundayMinutes / 60;
         totals.holiday += result.holidayMinutes / 60;
         const wage = number('wage'), lateRate = number('lateRate'), nightRate = number('nightRate'), sundayRate = number('sundayRate'), holidayRate = number('holidayRate');
-        if (isLate && result.paidMinutes) taxSegments.push({actual: result.paidMinutes / 60 * wage * lateRate / 100, taxCap: 0, svCap: 0});
+        if (isLate && result.paidMinutes) { const segment = {actual: result.paidMinutes / 60 * wage * lateRate / 100, taxCap: 0, svCap: 0}; taxSegments.push(segment); categorySegments.late.push(segment); }
         if (result.nightMinutes) {
           const overnight = end <= start;
           const special = overnight && Number(start.slice(0, 2)) >= 20 ? window.ShiftTimeCore.calculateShift({date: dateKey(date), start, end, breakStart: middleTime(start, end), breakMinutes: number('monthlyBreak'), nightStart: '00:00', nightEnd: '04:00'}).nightMinutes : 0;
           const regular = Math.max(0, result.nightMinutes - special);
           const regularCaps = window.SfnTaxCore.caps(regular, wage, 25), specialCaps = window.SfnTaxCore.caps(special, wage, 40);
-          taxSegments.push({actual: result.nightMinutes / 60 * wage * nightRate / 100, taxCap: regularCaps.taxCap + specialCaps.taxCap, svCap: regularCaps.svCap + specialCaps.svCap});
+          const segment = {actual: result.nightMinutes / 60 * wage * nightRate / 100, taxCap: regularCaps.taxCap + specialCaps.taxCap, svCap: regularCaps.svCap + specialCaps.svCap}; taxSegments.push(segment); categorySegments.night.push(segment);
         }
         let holidaySundayMinutes = 0;
         for (const item of holidayDetails) {
@@ -82,11 +85,11 @@
           if (item.date.getDay() === 0) holidaySundayMinutes += minutes;
           const md = `${item.date.getMonth() + 1}-${item.date.getDate()}`;
           const capRate = ['5-1', '12-25', '12-26'].includes(md) ? 150 : 125;
-          taxSegments.push({actual: minutes / 60 * wage * holidayRate / 100, ...window.SfnTaxCore.caps(minutes, wage, capRate)});
+          const segment = {actual: minutes / 60 * wage * holidayRate / 100, ...window.SfnTaxCore.caps(minutes, wage, capRate)}; taxSegments.push(segment); categorySegments.holiday.push(segment);
         }
         if (result.sundayMinutes) {
           const sundayOnly = Math.max(0, result.sundayMinutes - holidaySundayMinutes);
-          taxSegments.push({actual: result.sundayMinutes / 60 * wage * sundayRate / 100, ...window.SfnTaxCore.caps(sundayOnly, wage, 50)});
+          const segment = {actual: result.sundayMinutes / 60 * wage * sundayRate / 100, ...window.SfnTaxCore.caps(sundayOnly, wage, 50)}; taxSegments.push(segment); categorySegments.sunday.push(segment);
         }
       }
       hourIds.forEach(id => { q(id).value = totals[id].toFixed(4); });
@@ -98,6 +101,7 @@
       q('allowanceResult').textContent = money(allowances);
       q('totalResult').textContent = money(base + allowances);
       showSplit(window.SfnTaxCore.splitSegments(taxSegments));
+      showDetails(totals, categorySegments);
       q('formula').textContent = en ? `${totals.shifts} shifts · ${hours(totals.night)} night · ${hours(totals.sunday)} Sunday · ${hours(totals.holiday)} public holiday. Base hours are counted once.` : `${totals.shifts} Schichten · ${hours(totals.night)} Nacht · ${hours(totals.sunday)} Sonntag · ${hours(totals.holiday)} Feiertag. Grundstunden werden nur einmal gezählt.`;
       error.textContent = '';
     } catch (problem) {
@@ -112,16 +116,30 @@
     q('monthlySvLiable').textContent = money(split.svLiable);
   }
 
+  function showDetails(detailHours, categorySegments) {
+    Object.keys(categories).forEach(id => {
+      const split = window.SfnTaxCore.splitSegments(categorySegments[id] || []);
+      q(`detail-${id}-hours`).textContent = hours(detailHours[id] || 0);
+      q(`detail-${id}-total`).textContent = money(split.total);
+      q(`detail-${id}-taxfree`).textContent = money(split.taxFree);
+      q(`detail-${id}-taxable`).textContent = money(split.taxable);
+      q(`detail-${id}-svfree`).textContent = money(split.svFree);
+      q(`detail-${id}-svliable`).textContent = money(split.svLiable);
+    });
+  }
+
   function calculateManualTax() {
     if (q('monthlyMode').value !== 'manual') return;
     const wage = number('wage');
-    const segments = [
-      {actual: number('late') * wage * number('lateRate') / 100, taxCap: 0, svCap: 0},
-      {actual: number('night') * wage * number('nightRate') / 100, ...window.SfnTaxCore.caps(number('night') * 60, wage, 25)},
-      {actual: number('sunday') * wage * number('sundayRate') / 100, ...window.SfnTaxCore.caps(number('sunday') * 60, wage, 50)},
-      {actual: number('holiday') * wage * number('holidayRate') / 100, ...window.SfnTaxCore.caps(number('holiday') * 60, wage, 125)}
-    ];
+    const categorySegments = {
+      late: [{actual: number('late') * wage * number('lateRate') / 100, taxCap: 0, svCap: 0}],
+      night: [{actual: number('night') * wage * number('nightRate') / 100, ...window.SfnTaxCore.caps(number('night') * 60, wage, 25)}],
+      sunday: [{actual: number('sunday') * wage * number('sundayRate') / 100, ...window.SfnTaxCore.caps(number('sunday') * 60, wage, 50)}],
+      holiday: [{actual: number('holiday') * wage * number('holidayRate') / 100, ...window.SfnTaxCore.caps(number('holiday') * 60, wage, 125)}]
+    };
+    const segments = Object.values(categorySegments).flat();
     showSplit(window.SfnTaxCore.splitSegments(segments));
+    showDetails({late: number('late'), night: number('night'), sunday: number('sunday'), holiday: number('holiday')}, categorySegments);
   }
 
   function syncMode() {
