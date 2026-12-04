@@ -109,6 +109,8 @@
       holidayMinutes: Math.max(0, holidayGross - holidayBreak),
       nightHolidayMinutes:Math.max(0,nightHolidayGross-nightHolidayBreak),
       breakMinutes,
+      breakStart,
+      breakEnd,
     };
   }
 
