@@ -234,8 +234,8 @@ TOOL_GUIDES.update({
         "what": "Der Rechner fasst Früh-, Spät-, Nacht-, Sonn- und Feiertagsstunden zusammen und schätzt daraus Grundlohn, einzelne Zuschläge und die Bruttosumme des Monats.",
         "example": "Bei 160 Stunden zu 20 € entstehen 3.200 € Grundlohn. 40 Nachtstunden mit 25 % Zuschlag erhöhen die Schätzung um 200 €; weitere Zuschläge werden getrennt addiert.",
         "formula": "Alle Stunden × Stundenlohn = Grundlohn. Für jede Zuschlagsart gilt: zuschlagsfähige Stunden × Stundenlohn × Prozentsatz. Grundlohn plus alle Zuschläge ergibt die geschätzte Bruttosumme.",
-        "limits": "Der Rechner prüft weder Tarifverträge noch Steuerfreiheit, Sozialabgaben oder Regeln zur Kombination überlappender Zuschläge. Verwende die tatsächlich für dich vereinbarten Sätze.",
-        "faqs": [("Kann ich eigene Zuschlagssätze eingeben?", "Ja. Die Prozentsätze für Spät-, Nacht-, Sonn- und Feiertagsarbeit sind frei anpassbar."), ("Ist das Ergebnis mein Nettolohn?", "Nein. Angezeigt wird eine unverbindliche Brutto-Schätzung vor Steuern und Sozialabgaben."), ("Dürfen Stunden mehreren Zuschlagsarten zugeordnet werden?", "Rechnerisch ja. Ob Zuschläge kombiniert werden dürfen, hängt von deinem Vertrag oder Tarifvertrag ab."), ("Was gehört nicht in die Stundenfelder?", "Unbezahlte Pausen sollten nicht als vergütete Arbeitszeit eingetragen werden.")],
+        "limits": "Die Aufteilung nach § 3b EStG und § 1 SvEV ist eine Schätzung. Sie ersetzt keine Lohnabrechnung und prüft weder den tatsächlichen Auszahlungsgrund noch Tarifvertrag, Arbeitsvertrag oder sämtliche Sonderfälle.",
+        "faqs": [("Kann ich eigene Zuschlagssätze eingeben?", "Ja. Die Prozentsätze für Spät-, Nacht-, Sonn- und Feiertagsarbeit sind frei anpassbar."), ("Ist das Ergebnis mein Nettolohn?", "Nein. Angezeigt wird eine Brutto-Schätzung mit einer zusätzlichen Einordnung der Zuschläge als voraussichtlich steuer- oder beitragsfrei beziehungsweise pflichtig."), ("Dürfen Stunden mehreren Zuschlagsarten zugeordnet werden?", "Nachtzuschläge können neben Sonn- oder Feiertagszuschlägen berücksichtigt werden. Bei einer Überschneidung von Sonntag und Feiertag wird der steuerliche Höchstsatz nicht doppelt angesetzt."), ("Was gehört nicht in die Stundenfelder?", "Unbezahlte Pausen sollten nicht als vergütete Arbeitszeit eingetragen werden.")],
         "related": [("Alle Schichtzulagen berechnen", "/schichtzulagen-rechner.html"), ("Nachtzuschlag einzeln prüfen", "/nachtzuschlag-rechner.html"), ("Sonntagszuschlag berechnen", "/sonntagszuschlag-rechner.html")],
     },
     "pausenrechner.html": {
@@ -274,7 +274,7 @@ TOOL_GUIDES.update({
         "what": "The calculator combines early, late, night, Sunday and public-holiday hours to estimate monthly base pay, separate premiums and gross total.",
         "example": "At €20 per hour, 160 hours produce €3,200 base pay. Forty night hours with a 25% premium add €200 before any other premiums.",
         "formula": "Total hours × hourly wage = base pay. For each premium: eligible hours × hourly wage × entered percentage. Base pay plus all premiums gives the estimated gross total.",
-        "limits": "The tool does not verify contracts, collective agreements, tax exemptions, social contributions or whether overlapping premiums may be combined.",
+        "limits": "The split under German Income Tax Act § 3b and Social Insurance Remuneration Ordinance § 1 is an estimate, not payroll advice. It cannot verify the actual payment basis, contracts or every special case.",
         "faqs": [("Can I enter my own rates?", "Yes. Every premium percentage can be adjusted to match your applicable agreement."), ("Is the result take-home pay?", "No. It is a non-binding gross estimate before deductions."), ("Can hours belong to more than one premium category?", "The calculation permits it, but your contract or collective agreement determines whether premiums may be combined."), ("Should unpaid breaks be included?", "No. Enter only hours that count as paid working time.")],
         "related": [("Calculate all shift premiums", "/en/schichtzulagen-rechner.html"), ("Calculate a night premium", "/en/night-allowance-calculator.html"), ("Calculate a Sunday premium", "/en/sunday-allowance-calculator.html")],
     },
@@ -1497,9 +1497,9 @@ def build():
         page = add_accessibility_foundation(page)
         page = add_analytics_consent(page)
         page = re.sub(r'/new-calculators\.js(?:\?v=\d+)?"', '/new-calculators.js?v=3"', page)
-        page = re.sub(r'/new-calculators\.css(?:\?v=\d+)?"', '/new-calculators.css?v=2"', page)
+        page = re.sub(r'/new-calculators\.css(?:\?v=\d+)?"', '/new-calculators.css?v=3"', page)
         if relative.as_posix() in {"monats-schichtlohn-rechner.html", "en/monthly-shift-pay-calculator.html"}:
-            page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/shift-time-core.js?v=3"></script><script src="/monthly-shift-pay.js?v=1"></script></body>')
+            page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/shift-time-core.js?v=3"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=2"></script></body>')
         target.write_text(page, encoding="utf-8")
 
     # Sitemap from the same config: no manual sitemap maintenance.
