@@ -78,10 +78,11 @@
           const regularCaps = window.SfnTaxCore.caps(regular, wage, 25), specialCaps = window.SfnTaxCore.caps(special, wage, 40);
           const segment = {actual: result.nightMinutes / 60 * wage * nightRate / 100, taxCap: regularCaps.taxCap + specialCaps.taxCap, svCap: regularCaps.svCap + specialCaps.svCap}; taxSegments.push(segment); categorySegments.night.push(segment);
         }
-        let holidaySundayMinutes = 0,eligibleHolidayMinutes=0;
+        let holidaySundayMinutes = 0,eligibleHolidayMinutes=0;const appliedHolidayNames=[];
         for (const item of holidayDetails) {
           const minutes = window.ShiftTimeCore.calculateShift({date: dateKey(date), start, end, breakStart, breakMinutes, holidayDates: [dateKey(item.date)]}).holidayMinutes;
           if (!minutes) continue;
+          appliedHolidayNames.push(holidayName(item.holiday.name));
           if (item.date.getDay() === 0) holidaySundayMinutes += minutes;
           const md = `${item.date.getMonth() + 1}-${item.date.getDate()}`;
           const capRate = ['5-1', '12-25', '12-26'].includes(md) ? 150 : 125;
@@ -94,10 +95,10 @@
           const segment = {actual: eligibleSunday / 60 * wage * sundayRate / 100, ...window.SfnTaxCore.caps(sundayOnly, wage, 50)}; taxSegments.push(segment); categorySegments.sunday.push(segment);totals.sunday+=eligibleSunday/60;
         }
         totals.holiday+=eligibleHolidayMinutes/60;
-        let special=0,specialLabel='';for(const specialDate of [date,next]){const md=`${specialDate.getMonth()+1}-${specialDate.getDate()}`;if(md!=='12-24'&&md!=='12-31')continue;const minutes=specialMinutes(result,dateKey(specialDate)),rate=md==='12-24'?number('christmasEveRate'):number('newYearsEveRate'),cap=md==='12-24'?150:125;if(minutes&&rate){const segment={actual:minutes/60*wage*rate/100,...window.SfnTaxCore.caps(minutes,wage,cap)};taxSegments.push(segment);categorySegments.special.push(segment);special+=minutes/60;specialLabel+=(specialLabel?', ':'')+`${md==='12-24'?'24.12.':'31.12.'} ${hours(minutes/60)}`}}
+        let special=0,specialLabel='';for(const specialDate of [date,next]){const md=`${specialDate.getMonth()+1}-${specialDate.getDate()}`;if(md!=='12-24'&&md!=='12-31')continue;const minutes=specialMinutes(result,dateKey(specialDate)),rate=md==='12-24'?number('christmasEveRate'):number('newYearsEveRate'),cap=md==='12-24'?150:125;if(minutes){special+=minutes/60;specialLabel+=(specialLabel?', ':'')+`${md==='12-24'?'24.12.':'31.12.'} ${hours(minutes/60)}`;if(rate){const segment={actual:minutes/60*wage*rate/100,...window.SfnTaxCore.caps(minutes,wage,cap)};taxSegments.push(segment);categorySegments.special.push(segment)}}}
         totals.special+=special;
         const base=result.paidMinutes/60*wage,premiums=(isLate?result.paidMinutes/60*wage*lateRate/100:0)+result.nightMinutes/60*wage*nightRate/100+eligibleSunday/60*wage*sundayRate/100+eligibleHolidayMinutes/60*wage*holidayRate/100+special*(specialLabel.includes('24.12.')?number('christmasEveRate'):number('newYearsEveRate'))/100*wage;
-        lastDailyRows.push({date:new Intl.DateTimeFormat(en?'en-GB':'de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(date),shift:isEarly?(en?'Early':'Früh'):isLate?(en?'Late':'Spät'):(en?'Night':'Nacht'),time:`${start}–${end}`,break:breakMinutes?`${breakStart} · ${breakMinutes} min`:'–',paid:result.paidMinutes/60,night:result.nightMinutes/60,sunday:eligibleSunday/60,holiday:holidayDetails.map(item=>holidayName(item.holiday.name)).join(', '),special:specialLabel,gross:base+premiums});
+        lastDailyRows.push({date:new Intl.DateTimeFormat(en?'en-GB':'de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(date),shift:isEarly?(en?'Early':'Früh'):isLate?(en?'Late':'Spät'):(en?'Night':'Nacht'),time:`${start}–${end}`,break:breakMinutes?`${breakStart} · ${breakMinutes} min`:'–',paid:result.paidMinutes/60,night:result.nightMinutes/60,sunday:eligibleSunday/60,holiday:appliedHolidayNames.join(', '),special:specialLabel,gross:base+premiums});
       }
       hourIds.forEach(id => { q(id).value = totals[id].toFixed(4); });
       const wage = number('wage');
