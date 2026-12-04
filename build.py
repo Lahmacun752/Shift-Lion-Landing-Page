@@ -54,7 +54,7 @@ SEO_TITLES = {
     "schichten-vergleichen.html": "Schichtplaner für Paare: freie Tage finden | Shift Lion",
     "schichtplaner-online.html": "Schichtkalender online erstellen | Shift Lion",
     "schichtzulagen-rechner.html": "Schichtzulagen Rechner: Zuschläge berechnen | Shift Lion",
-    "schichtplaner.html": "Schichtkalender App für Schichtarbeiter | Shift Lion",
+    "schichtplaner.html": "Schichtkalender App für Android | Shift Lion",
     "dienstplan-app.html": "Dienstplan-App für den persönlichen Kalender | Shift Lion",
     "en/working-time-calculator.html": "Time Calculator with Breaks | Shift Lion",
     "en/workdays-calculator.html": "Workdays Calculator for Shift Work | Shift Lion",
@@ -314,20 +314,20 @@ TOOL_GUIDES.update({
 
 TOOL_GUIDES.update({
     "schichtplaner-online.html": {
-        "what": "Der Online-Schichtplaner überträgt einen wiederkehrenden Rhythmus ab deinem Startdatum in einen Monats- oder Jahreskalender.",
+        "what": "Der kostenlose Online-Schichtplaner überträgt einen persönlichen Rhythmus aus Früh-, Spät-, Nacht- und freien Tagen ab einem bekannten Startdatum in einen Monats- oder Jahreskalender.",
         "example": "Ein Rhythmus aus zwei Früh-, zwei Spät-, zwei Nacht- und zwei freien Tagen wird fortlaufend wiederholt und für jeden Kalendertag eingezeichnet.",
         "formula": "Kalendertage seit dem Startdatum modulo Rhythmuslänge bestimmen, welcher Rhythmustag an einem Datum gilt.",
         "limits": "Kurzfristige Dienständerungen, Urlaub, Krankheit und betriebliche Besonderheiten müssen außerhalb des automatisch wiederholten Grundrhythmus berücksichtigt werden.",
-        "faqs": [("Bleiben meine Eingaben gespeichert?", "Der Web-Planer arbeitet direkt im Browser. Für eine dauerhafte persönliche Planung ist die Shift-Lion-App vorgesehen."), ("Kann ich den Jahresplan drucken?", "Ja. Der erzeugte Jahresplan kann gedruckt oder als PDF gespeichert werden."), ("Kann der Plan über Mitternacht reichende Schichten darstellen?", "Der Kalender markiert den jeweiligen Schichttag. Konkrete Beginn- und Endzeiten werden in diesem Rhythmusplaner nicht berechnet.")],
-        "related": [("Arbeitstage berechnen", "/arbeitstage-rechner.html"), ("Schichten vergleichen", "/schichten-vergleichen.html")],
+        "faqs": [("Ist der Online-Schichtplaner kostenlos?", "Ja. Der wiederkehrende Grundrhythmus kann ohne Registrierung als Monats- oder Jahresplan erstellt werden."), ("Bleiben meine Eingaben gespeichert?", "Der Web-Planer arbeitet direkt im Browser. Für eine dauerhafte persönliche Planung ist die Shift-Lion-App vorgesehen."), ("Kann ich den Jahresplan drucken?", "Ja. Der erzeugte Jahresplan kann gedruckt oder als PDF gespeichert werden."), ("Kann der Plan über Mitternacht reichende Schichten darstellen?", "Der Kalender markiert den jeweiligen Schichttag. Konkrete Beginn- und Endzeiten werden in diesem Rhythmusplaner nicht berechnet.")],
+        "related": [("Arbeitstage im Schichtrhythmus berechnen", "/arbeitstage-rechner.html"), ("Zwei Schichtpläne vergleichen", "/schichten-vergleichen.html"), ("Persönlichen Schichtkalender dauerhaft nutzen", "/schichtplaner.html")],
     },
     "schichtzulagen-rechner.html": {
-        "what": "Der Rechner kombiniert Grundlohn mit frei eingegebenen Nacht-, Spät-, Sonn-, Feiertags- und weiteren Zulagen.",
+        "what": "Der Schichtzulagen-Rechner schätzt den Bruttolohn aus Grundlohn sowie frei eingegebenen Nacht-, Spät-, Sonn-, Feiertags- und weiteren Zulagen. Er ist bewusst kein Brutto-Netto-Rechner.",
         "example": "40 Nachtstunden bei 20 € Stundenlohn und 25 % Nachtzuschlag ergeben zusätzlich zum Grundlohn einen Nachtzuschlag von 200 €.",
         "formula": "Gesamtstunden × Stundenlohn = Grundlohn. Je Zuschlagsart gilt: Zuschlagsstunden × Stundenlohn × Prozentsatz.",
-        "limits": "Der Rechner liefert eine Brutto-Schätzung. Steuerfreiheit, Sozialabgaben, Tarifvorrang und Regeln für sich überschneidende Zuschläge werden nicht rechtlich bewertet.",
-        "faqs": [("Kann ich eigene Zuschlagssätze verwenden?", "Ja. Alle Prozentsätze und eine zusätzliche Pauschale können individuell angepasst werden."), ("Werden Zuschläge automatisch steuerfrei behandelt?", "Nein. Der Rechner zeigt Bruttowerte und trifft keine steuerliche Einordnung."), ("Dürfen Zuschlagsstunden mehrfach eingetragen werden?", "Mathematisch ja. Ob Zuschläge kombiniert werden dürfen, richtet sich nach deinen geltenden Regelungen.")],
-        "related": [("Nachtzuschlag berechnen", "/nachtzuschlag-rechner.html"), ("Feiertagszuschlag berechnen", "/feiertagszuschlag-rechner.html")],
+        "limits": "Der Rechner liefert eine Brutto-Schätzung. Ein Anspruch auf Zuschläge und deren Höhe folgen nicht aus dem Rechner, sondern aus den anwendbaren Vereinbarungen. Steuerliche Grenzen nach § 3b EStG sind von einem arbeitsrechtlichen Zahlungsanspruch zu unterscheiden.",
+        "faqs": [("Kann ich eigene Zuschlagssätze verwenden?", "Ja. Alle Prozentsätze und eine zusätzliche Pauschale können individuell angepasst werden."), ("Ist das ein Brutto-Netto-Schichtzulagen-Rechner?", "Nein. Das Tool addiert Grundlohn und eingegebene Zuschläge zu einer Brutto-Schätzung; persönliche Steuern und Sozialabgaben werden nicht berechnet."), ("Werden Zuschläge automatisch steuerfrei behandelt?", "Nein. Steuerfreiheit hängt unter anderem von tatsächlicher Arbeitszeit, zusätzlicher Zahlung und den Grenzen des § 3b EStG ab."), ("Dürfen Zuschlagsstunden mehrfach eingetragen werden?", "Mathematisch ja. Ob Zuschläge kombiniert werden dürfen, richtet sich nach deinen geltenden Regelungen.")],
+        "related": [("Nachtzuschlag mit konkreter Schichtzeit berechnen", "/nachtzuschlag-rechner.html"), ("Sonntagszuschlag berechnen", "/sonntagszuschlag-rechner.html"), ("Feiertagszuschlag berechnen", "/feiertagszuschlag-rechner.html"), ("Monatlichen Schichtlohn schätzen", "/monats-schichtlohn-rechner.html")],
     },
     "en/schichtplaner-online.html": {
         "what": "The online shift planner places a repeating rotation into a monthly or yearly calendar from your selected start date.",
@@ -1440,9 +1440,10 @@ def build():
                 )
         target.write_text(text, encoding="utf-8")
 
-    # Keep the English homepage visually identical to the German homepage.
-    german_home = (SRC / "index.html").read_text(encoding="utf-8")
-    style_match = re.search(r"<style>(.*?)</style>", german_home, re.S)
+    # Keep the generated English homepage stylesheet tied to its own source.
+    # This lets the German and English homepages evolve independently.
+    english_home = (SRC / "en" / "index.html").read_text(encoding="utf-8")
+    style_match = re.search(r"<style>(.*?)</style>", english_home, re.S)
     if style_match:
         (OUT / "en" / "homepage-structure.css").write_text(style_match.group(1), encoding="utf-8")
 
