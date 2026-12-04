@@ -1497,9 +1497,9 @@ def build():
         page = add_accessibility_foundation(page)
         page = add_analytics_consent(page)
         page = re.sub(r'/new-calculators\.js(?:\?v=\d+)?"', '/new-calculators.js?v=3"', page)
-        page = re.sub(r'/new-calculators\.css(?:\?v=\d+)?"', '/new-calculators.css?v=4"', page)
+        page = re.sub(r'/new-calculators\.css(?:\?v=\d+)?"', '/new-calculators.css?v=5"', page)
         if relative.as_posix() in {"monats-schichtlohn-rechner.html", "en/monthly-shift-pay-calculator.html"}:
-            page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/shift-time-core.js?v=3"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=3"></script></body>')
+            page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/shift-time-core.js?v=3"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=4"></script></body>')
         target.write_text(page, encoding="utf-8")
 
     # Sitemap from the same config: no manual sitemap maintenance.

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const core=require('../static/monthly-shift-core.js');
+const tokens=core.normalizeCycle('F, S, N, -');
+assert.deepEqual(tokens,['F','S','N','-']);
+const reference=new Date(2026,11,30);
+assert.equal(core.tokenForDate(tokens,reference,new Date(2026,11,31)),'S');
+assert.equal(core.tokenForDate(tokens,reference,new Date(2027,0,1)),'N');
+assert.equal(core.tokenForDate(tokens,reference,new Date(2027,0,2)),'-');
+assert.equal(core.datesForMonth(2028,1).length,29);
+assert.equal(core.datesForMonth(2027,1).length,28);
+console.log('monthly-shift-core: all tests passed');
