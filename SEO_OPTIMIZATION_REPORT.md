@@ -1,7 +1,7 @@
 # Shift Lion SEO and tool optimization report
 
 Status: active implementation  
-Last updated: 2 December 2026
+Last updated: 4 December 2026
 
 ## Executive summary
 
@@ -128,15 +128,13 @@ Already present and retained:
 - Shared, dependency-free date/time overlap logic with tests for overnight shifts, Sunday boundaries, breaks and year changes.
 - Optional automatic single-shift mode in the combined shift-allowance calculator. It transfers paid, night, Sunday and manually flagged public-holiday hours into the existing editable gross-pay calculation while retaining the original monthly manual mode.
 
-Not yet implemented because they require a separate tested phase:
+Implemented in later tested phases:
 
-- Automatic German state holiday recognition.
-- Legally validated tax-free versus taxable and social-insurance split.
-- Automatic German state-holiday recognition and automatic late-shift-window classification inside the combined allowance calculator.
-- Rotation-driven monthly shift-pay calculation.
-- A standalone interactive `/schichtkalender-2027.html` page.
-
-These are not safe as superficial SEO additions. They change payroll or legal outcomes and require official-source validation plus boundary tests.
+- Automatic German state-holiday recognition with maintained shared logic and optional local exceptions where available.
+- Estimated tax-free/taxable and social-insurance-free/liable split based on § 3b EStG and § 1 SvEV, clearly separated from contractual entitlement.
+- Automatic holiday, Sunday and night overlap calculations in the relevant allowance tools.
+- Rotation-driven monthly shift-pay calculation with individual shift times, breaks, overlap rules, reporting and automated month-boundary tests.
+- A standalone interactive `/schichtkalender-2027.html` with calendar weeks, state holidays, rotations, leave days and print/PDF output.
 
 ## Legal sources used or required
 
@@ -174,12 +172,10 @@ The tools must continue to distinguish statutory rules, tax limits, collective a
 1. Re-crawl after deployment and compare the title/alt warnings.
 2. Expand short English guide descriptions without creating templated duplicates.
 3. Review each calculator against the keyword-to-URL map and protect existing rankings.
-4. Reuse the new tested date/time overlap logic in the night and public-holiday calculators; the combined allowance calculator now uses it.
-5. Validate German tax and social-insurance rules against current official sources.
-6. Add state holiday recognition only with maintained official data and documented edge cases.
-7. Implement rotation-based monthly pay using existing planner logic.
-8. Validate demand and maintenance scope before creating the 2027 calendar URL.
-9. Recheck Search Console after sufficient new data; do not treat same-day rankings as a trend.
+4. Create a dedicated shift-planning page for care workers only after verifying that its content can add distinct value beyond the existing app and planner pages.
+5. Run the final cross-device visual review, with emphasis on wide result tables and the 2027 annual calendar.
+6. Complete a final language and legal-scope review of all English calculators.
+7. Re-crawl the complete site and recheck Search Console after sufficient new data; do not treat same-day rankings as a trend.
 
 ## Audit limits
 
