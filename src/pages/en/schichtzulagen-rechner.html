@@ -757,6 +757,11 @@
     rules determine whether those premiums can actually be paid together.
   </div>
 
+  <aside class="result-download-cta" id="allowanceResultApp" data-result-tool="schichtzulagen-rechner" hidden>
+    <div><strong>Do not calculate every month from scratch.</strong><p>Estimate your earnings from your shift plan. The pay overview is included in Shift Lion Premium.</p></div>
+    <a href="/download/android/" data-cta-position="result">View Shift Lion for Android</a>
+  </aside>
+
     </div>
 
     </div>
@@ -850,24 +855,6 @@
       </a>
 
     </div>
-
-  </section>
-
-  <section class="cta">
-
-    <h2>Keep shifts and estimated pay together</h2>
-
-    <p>
-      Shift Lion helps you manage your schedule on Android and keep estimated
-      shift pay easier to review.
-    </p>
-
-    <a
-      href="/download/android/"
-      class="btn"
-    >
-      Download Shift Lion for Android
-    </a>
 
   </section>
 
@@ -1080,6 +1067,11 @@
     resultPanel.style.display =
       "block";
 
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = false;
+    resultApp.dataset.resultVisible = "true";
+    document.dispatchEvent(new CustomEvent("shiftlion:calculator-result", { detail: { element: resultApp } }));
+
     resultPanel.scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -1110,6 +1102,9 @@
     document.getElementById("flatAllowance").value = 0;
 
     document.getElementById("resultPanel").style.display = "none";
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = true;
+    delete resultApp.dataset.resultVisible;
 
   }
 

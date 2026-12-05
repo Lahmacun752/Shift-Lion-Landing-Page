@@ -207,6 +207,53 @@
       if(printButton)printButton.addEventListener('click',()=>window.print());
     }
 
+    const resultCtaExcluded=new Set([
+      '/schichtzulagen-rechner.html','/en/schichtzulagen-rechner.html',
+      '/schichten-vergleichen.html','/en/compare-shifts.html',
+      '/schichtplaner-online.html','/en/schichtplaner-online.html'
+    ]);
+    if(resultArea&&!resultCtaExcluded.has(path)){
+      const resultCta=document.querySelector('main > .app-cta');
+      if(resultCta){
+        const oldTitle=resultCta.querySelector('h2')?.textContent?.trim();
+        const oldText=resultCta.querySelector('p')?.textContent?.trim();
+        const monthly=path==='/monats-schichtlohn-rechner.html'||path==='/en/monthly-shift-pay-calculator.html';
+        const title=monthly
+          ? (isEnglish?'Do not calculate every month from scratch.':'Nicht jeden Monat neu rechnen.')
+          : oldTitle;
+        const description=monthly
+          ? (isEnglish?'Estimate your earnings from your shift plan. The pay overview is included in Shift Lion Premium.':'Schätze deinen Verdienst aus deinem Schichtplan. Die Lohnübersicht ist in Shift Lion Premium enthalten.')
+          : oldText;
+        resultCta.classList.add('result-download-cta');
+        resultCta.dataset.resultTool=path.split('/').filter(Boolean).pop().replace(/\.html$/,'');
+        resultCta.innerHTML=`<div>${title?`<strong>${title}</strong>`:''}${description?`<p>${description}</p>`:''}</div><a href="/download/android/" data-cta-position="result">${isEnglish?'View Shift Lion for Android':'Shift Lion für Android ansehen'}</a>`;
+        const existingActions=calculator.querySelector('.result-share,.result-actions');
+        (existingActions||resultArea).insertAdjacentElement('afterend',resultCta);
+
+        const resultIsValid=()=>{
+          const error=[...calculator.querySelectorAll('.calculator-error,.year-error,.tool-feedback.visible,[role="alert"]')]
+            .some(element=>element.textContent.trim()&&!element.hidden);
+          if(error)return false;
+          if(resultArea.matches('.panel.result')&&getComputedStyle(resultArea).display==='none')return false;
+          const values=[...resultArea.querySelectorAll('strong,.result-value')].map(element=>element.textContent.trim());
+          return values.some(value=>value&&!/^(?:–|-|—)$/.test(value)&&!/NaN/i.test(value));
+        };
+        const syncResultCta=()=>{
+          const valid=resultIsValid();
+          resultCta.hidden=!valid;
+          if(valid){
+            resultCta.dataset.resultVisible='true';
+            document.dispatchEvent(new CustomEvent('shiftlion:calculator-result',{detail:{element:resultCta}}));
+          }else delete resultCta.dataset.resultVisible;
+        };
+        new MutationObserver(syncResultCta).observe(resultArea,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','hidden']});
+        calculator.addEventListener('click',()=>setTimeout(syncResultCta,0));
+        calculator.addEventListener('input',()=>setTimeout(syncResultCta,0));
+        calculator.addEventListener('change',()=>setTimeout(syncResultCta,0));
+        syncResultCta();
+      }
+    }
+
     const moreTools=document.createElement('div');moreTools.className='tool-more-tools';moreTools.innerHTML=`<a href="${toolsHref}">${isEnglish?'Choose another tool':'Weiteres Tool wählen'} →</a>`;
     calculator.insertAdjacentElement('afterend',moreTools);
 

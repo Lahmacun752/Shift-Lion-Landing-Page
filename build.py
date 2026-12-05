@@ -751,8 +751,7 @@ def add_tool_guide(text, rel):
         f'<article><h3>{labels["limits"]}</h3><p>{html.escape(guide["limits"])}</p></article>'
         '</div>'
         f'<div class="tool-guide-faq"><h3>{labels["faq"]}</h3>{faq}</div>'
-        f'<div class="tool-guide-links"><div><strong>{labels["related"]}</strong>{related}</div>'
-        f'<a class="tool-guide-app" href="/download/android/">{html.escape(TOOL_APP_BENEFITS.get(key, labels["app"]))} →</a></div>'
+        f'<div class="tool-guide-links"><div><strong>{labels["related"]}</strong>{related}</div></div>'
         '</section>'
     )
     app_cta = re.search(r'<section class="app-cta"', text, re.I)
@@ -1423,7 +1422,7 @@ def build():
         ):
             text = re.sub(
                 r"</head>",
-                '<link rel="stylesheet" href="/tool-foundation.css?v=10">'
+                '<link rel="stylesheet" href="/tool-foundation.css?v=11">'
                 '<style>html.tool-preparing main{visibility:hidden}</style>'
                 '<script>document.documentElement.classList.add("tool-preparing");setTimeout(()=>document.documentElement.classList.remove("tool-preparing"),3000)</script>'
                 '</head>',
@@ -1437,7 +1436,7 @@ def build():
             if body_end != -1:
                 text = (
                     text[:body_end]
-                    + '<script src="/tool-foundation.js?v=13"></script>'
+                    + '<script src="/tool-foundation.js?v=14"></script>'
                     + text[body_end:]
                 )
         target.write_text(text, encoding="utf-8")
@@ -1465,7 +1464,7 @@ def build():
     for relative, item in STEP9_TOOLS.items():
         target = OUT / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(render_step9_tool(relative, item).replace("/tool-foundation.css?v=3", "/tool-foundation.css?v=10").replace("/tool-foundation.js?v=4", "/tool-foundation.js?v=13"), encoding="utf-8")
+        target.write_text(render_step9_tool(relative, item).replace("/tool-foundation.css?v=3", "/tool-foundation.css?v=11").replace("/tool-foundation.js?v=4", "/tool-foundation.js?v=14"), encoding="utf-8")
 
     published_trust_pages = list(TRUST_PAGES)
     for relative in published_trust_pages:
