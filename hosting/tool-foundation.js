@@ -223,7 +223,7 @@
   }
 
   const main=document.querySelector('main');
-  if(main&&!main.querySelector('.app-cta,.cta')){
+  if(main&&!main.querySelector('.app-cta,.cta,[data-result-tool]')){
     const cta=document.createElement('section');cta.className='app-cta';cta.innerHTML=`<div><h2>${copy.ctaTitle}</h2><p>${copy.ctaText}</p></div><a href="/download/android/">${copy.download}</a>`;main.append(cta);
   }
 

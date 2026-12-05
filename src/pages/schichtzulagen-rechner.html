@@ -296,6 +296,12 @@
       line-height: 1.55;
     }
 
+    .result-app-card { margin-top:16px; padding:18px; border:1px solid #e0b132; border-radius:18px; background:#fff8df; }
+    .result-app-card[hidden] { display:none; }
+    .result-app-card h3 { margin:0 0 7px; color:#172033; }
+    .result-app-card p { margin:0 0 14px; color:#475569; line-height:1.55; }
+    .result-app-card a { display:inline-block; padding:11px 14px; border-radius:10px; background:#111318; color:#fff; text-decoration:none; font-weight:850; }
+
     .example {
       padding: 14px;
       margin-top: 12px;
@@ -482,11 +488,7 @@
       <strong>Wichtig:</strong> Das Ergebnis ist eine unverbindliche Brutto-Schätzung und kein Nettolohn.
       Steuern, Sozialabgaben und die steuerliche Behandlung einzelner Zuschläge werden nicht berechnet.
       <div class="search-intent-links">
-        <a href="/download/android/">Schichtzulagen und Schichtlohn in der App im Blick behalten →</a>
         <a href="/schichtzulagen-berechnen.html">Schichtzulagen im Ratgeber verstehen →</a>
-        <a href="/nachtzuschlag-rechner.html">Nur Nachtzuschlag berechnen →</a>
-        <a href="/sonntagszuschlag-rechner.html">Nur Sonntagszuschlag berechnen →</a>
-        <a href="/feiertagszuschlag-rechner.html">Nur Feiertagszuschlag berechnen →</a>
       </div>
     </aside>
 
@@ -803,6 +805,12 @@
     geltenden Regelungen.
   </div>
 
+  <aside class="result-app-card" id="allowanceResultApp" data-result-tool="schichtzulagen-rechner" hidden>
+    <h3>Nicht jeden Monat neu rechnen</h3>
+    <p>Schätze deinen Verdienst aus deinem Schichtplan. Die Lohnübersicht ist in Shift Lion Premium enthalten.</p>
+    <a href="/download/android/" data-cta-position="result">Shift Lion für Android ansehen</a>
+  </aside>
+
     </div>
 
     </div>
@@ -863,29 +871,6 @@
 
     <div class="panel">
 
-      <h2>Warum zeigt der Rechner keinen Nettolohn?</h2>
-
-      <p>
-        Dieser Rechner konzentriert sich bewusst auf deinen Bruttolohn
-        inklusive der eingegebenen Schichtzulagen.
-      </p>
-
-      <p>
-        Ein tatsächlicher Nettolohn hängt zusätzlich von zahlreichen
-        persönlichen Faktoren ab. Dazu können beispielsweise Steuermerkmale,
-        Sozialversicherung und die steuerliche Behandlung einzelner
-        Zuschläge gehören.
-      </p>
-
-      <p>
-        Deshalb wird hier kein pauschaler Nettobetrag ausgegeben,
-        der möglicherweise eine falsche Genauigkeit vermittelt.
-      </p>
-
-    </div>
-
-    <div class="panel">
-
       <h2>Passende Rechner für einzelne Zuschläge</h2>
 
       <p>
@@ -928,25 +913,6 @@
       </a>
 
     </div>
-
-  </section>
-
-  <section class="cta">
-
-    <h2>Schichten und Lohn zusammen im Blick</h2>
-
-    <p>
-      Mit Shift Lion kannst du deinen Schichtplan auf Android verwalten
-      und deine voraussichtliche Vergütung anhand deiner Schichten
-      übersichtlicher verfolgen.
-    </p>
-
-    <a
-      href="/download/android/"
-      class="btn"
-    >
-      Shift Lion für Android herunterladen
-    </a>
 
   </section>
 
@@ -1159,6 +1125,11 @@
     resultPanel.style.display =
       "block";
 
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = false;
+    resultApp.dataset.resultVisible = "true";
+    document.dispatchEvent(new CustomEvent("shiftlion:calculator-result", { detail: { element: resultApp } }));
+
     resultPanel.scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -1189,6 +1160,9 @@
     document.getElementById("flatAllowance").value = 0;
 
     document.getElementById("resultPanel").style.display = "none";
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = true;
+    delete resultApp.dataset.resultVisible;
 
   }
 

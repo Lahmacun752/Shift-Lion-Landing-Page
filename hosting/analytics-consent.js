@@ -34,6 +34,7 @@
   let analyticsEnabled = false;
   let googleTagRequested = false;
   const recentEvents = new Map();
+  const reportedResults = new Set();
 
   try {
     const stored = localStorage.getItem(storageKey);
@@ -71,6 +72,7 @@
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
     script.id = 'shiftlion-google-tag';
     document.head.append(script);
+    reportVisibleResults();
   };
 
   const clearAnalyticsCookies = () => {
@@ -84,12 +86,13 @@
   };
 
   const sendEvent = (name, parameters, dedupeKey) => {
-    if (!analyticsEnabled || choice !== 'granted') return;
+    if (!analyticsEnabled || choice !== 'granted') return false;
     const now = Date.now();
     const key = dedupeKey || `${name}:${location.pathname}`;
-    if (now - (recentEvents.get(key) || 0) < 1000) return;
+    if (now - (recentEvents.get(key) || 0) < 1000) return false;
     recentEvents.set(key, now);
     window.gtag('event', name, parameters);
+    return true;
   };
 
   const toolId = () => {
@@ -98,18 +101,36 @@
     return slug.replace(/\.html$/i, '').replace(/[^a-z0-9_-]/gi, '_').slice(0, 80);
   };
 
+  const reportResult = element => {
+    if (!element || element.dataset.resultVisible !== 'true') return;
+    const calculatorId = (element.dataset.resultTool || toolId()).replace(/[^a-z0-9_-]/gi, '_').slice(0, 80);
+    const resultKey = `${location.pathname}:${calculatorId}`;
+    if (reportedResults.has(resultKey)) return;
+    if (sendEvent('calculator_result_view', {
+      calculator_id: calculatorId,
+      page_path: location.pathname,
+      language: isEnglish ? 'en' : 'de'
+    }, `calculator-result:${resultKey}`)) reportedResults.add(resultKey);
+  };
+
+  function reportVisibleResults() {
+    document.querySelectorAll('[data-result-visible="true"]').forEach(reportResult);
+  }
+
   const bindTracking = () => {
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
       if (link) {
         const href = link.getAttribute('href') || '';
         if (/play\.google\.com/i.test(href) || /^\/download\/android\/?(?:[?#].*)?$/i.test(href)) {
+          const ctaPosition = link.dataset.ctaPosition || (link.closest('header') ? 'header' : (link.closest('[data-result-tool],.result-app-card') ? 'result' : 'content'));
           sendEvent('play_store_click', {
             page_path: location.pathname,
             link_destination: 'google_play',
+            cta_position: ctaPosition,
             language: isEnglish ? 'en' : 'de',
             transport_type: 'beacon'
-          }, `play-store:${location.pathname}`);
+          }, `play-store:${location.pathname}:${ctaPosition}`);
         }
       }
 
@@ -125,6 +146,7 @@
         language: isEnglish ? 'en' : 'de'
       }, `calculator:${location.pathname}:${action}`);
     });
+    document.addEventListener('shiftlion:calculator-result', event => reportResult(event.detail?.element));
   };
 
   const createBanner = () => {

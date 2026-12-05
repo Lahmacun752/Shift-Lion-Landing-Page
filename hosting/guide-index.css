@@ -10,6 +10,7 @@
 .guide-filters button{border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:var(--ink);padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
 .guide-filters button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
 .guide-result-count{color:var(--muted);font-size:.92rem;margin:12px 0 0}
+.guide-daily-life{background:#fff8df;border:1px solid #e8c35e;border-radius:18px;padding:20px;margin-bottom:22px}.guide-daily-life>span{color:#946700;font-size:.74rem;font-weight:900;letter-spacing:.08em}.guide-daily-life h2{margin:7px 0 13px}.guide-daily-life div{display:flex;flex-wrap:wrap;gap:9px}.guide-daily-life a{padding:9px 13px;border-radius:999px;background:#fff;color:#5f4300;font-weight:850;text-decoration:none}
 .guide-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .guide-card-grid article{display:flex;flex-direction:column;min-height:315px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 38px #0f172a0d}
 .guide-card-grid article[hidden]{display:none}

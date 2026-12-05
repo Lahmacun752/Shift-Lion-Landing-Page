@@ -278,6 +278,12 @@
       line-height: 1.55;
     }
 
+    .result-app-card { margin-top:16px; padding:18px; border:1px solid #e0b132; border-radius:18px; background:#fff8df; }
+    .result-app-card[hidden] { display:none; }
+    .result-app-card h3 { margin:0 0 7px; color:#172033; }
+    .result-app-card p { margin:0 0 14px; color:#475569; line-height:1.55; }
+    .result-app-card a { display:inline-block; padding:11px 14px; border-radius:10px; background:#111318; color:#fff; text-decoration:none; font-weight:850; }
+
     .example {
       padding: 14px;
       margin-top: 12px;
@@ -472,11 +478,7 @@ gtag('consent','default',{
       <strong>Wichtig:</strong> Das Ergebnis ist eine unverbindliche Brutto-Schätzung und kein Nettolohn.
       Steuern, Sozialabgaben und die steuerliche Behandlung einzelner Zuschläge werden nicht berechnet.
       <div class="search-intent-links">
-        <a href="/download/android/">Schichtzulagen und Schichtlohn in der App im Blick behalten →</a>
         <a href="/schichtzulagen-berechnen.html">Schichtzulagen im Ratgeber verstehen →</a>
-        <a href="/nachtzuschlag-rechner.html">Nur Nachtzuschlag berechnen →</a>
-        <a href="/sonntagszuschlag-rechner.html">Nur Sonntagszuschlag berechnen →</a>
-        <a href="/feiertagszuschlag-rechner.html">Nur Feiertagszuschlag berechnen →</a>
       </div>
     </aside>
 
@@ -793,6 +795,12 @@ gtag('consent','default',{
     geltenden Regelungen.
   </div>
 
+  <aside class="result-app-card" id="allowanceResultApp" data-result-tool="schichtzulagen-rechner" hidden>
+    <h3>Nicht jeden Monat neu rechnen</h3>
+    <p>Schätze deinen Verdienst aus deinem Schichtplan. Die Lohnübersicht ist in Shift Lion Premium enthalten.</p>
+    <a href="/download/android/" data-cta-position="result">Shift Lion für Android ansehen</a>
+  </aside>
+
     </div>
 
     </div>
@@ -853,29 +861,6 @@ gtag('consent','default',{
 
     <div class="panel">
 
-      <h2>Warum zeigt der Rechner keinen Nettolohn?</h2>
-
-      <p>
-        Dieser Rechner konzentriert sich bewusst auf deinen Bruttolohn
-        inklusive der eingegebenen Schichtzulagen.
-      </p>
-
-      <p>
-        Ein tatsächlicher Nettolohn hängt zusätzlich von zahlreichen
-        persönlichen Faktoren ab. Dazu können beispielsweise Steuermerkmale,
-        Sozialversicherung und die steuerliche Behandlung einzelner
-        Zuschläge gehören.
-      </p>
-
-      <p>
-        Deshalb wird hier kein pauschaler Nettobetrag ausgegeben,
-        der möglicherweise eine falsche Genauigkeit vermittelt.
-      </p>
-
-    </div>
-
-    <div class="panel">
-
       <h2>Passende Rechner für einzelne Zuschläge</h2>
 
       <p>
@@ -921,28 +906,9 @@ gtag('consent','default',{
 
   </section>
 
-  <section class="tool-article-link" aria-label="Ausführlicher Rechenratgeber"><div><strong>Du möchtest die Berechnung genau verstehen?</strong><span>Im Ratgeber findest du Formel, Beispiel und wichtige Einschränkungen.</span></div><a href="/schichtzulagen-berechnen.html">Schichtzulagen verständlich erklärt →</a></section><nav class="topic-path" aria-label="Themenpfad Geld"><div><span>THEMENPFAD GELD</span><strong>Passend weiterlesen und weiterrechnen</strong></div><div class="topic-path-links"><a href="/nachtzuschlag-rechner.html">Nachtzuschlag einzeln berechnen <span aria-hidden="true">→</span></a><a href="/sonntagszuschlag-rechner.html">Sonntagszuschlag einzeln berechnen <span aria-hidden="true">→</span></a><a href="/feiertagszuschlag-rechner.html">Feiertagszuschlag einzeln berechnen <span aria-hidden="true">→</span></a></div></nav><section class="cta">
-
-    <h2>Schichten und Lohn zusammen im Blick</h2>
-
-    <p>
-      Mit Shift Lion kannst du deinen Schichtplan auf Android verwalten
-      und deine voraussichtliche Vergütung anhand deiner Schichten
-      übersichtlicher verfolgen.
-    </p>
-
-    <a
-      href="/download/android/"
-      class="btn"
-    >
-      Shift Lion für Android herunterladen
-    </a>
-
-  </section>
-
   <footer class="site-footer"><div class="footer-grid"><div><img src="/Shift-Lion-Logo-320.webp" alt="Shift Lion" width="320" height="171" decoding="async" loading="eager" fetchpriority="high"><p>Schichtplanung und Vergütung übersichtlich an einem Ort.</p></div><div class="footer-col"><strong>Produkt</strong><a href="/">Startseite</a><a href="/schichtplaner-online.html">Online-Schichtplaner</a><a href="#rechner">Zuschlagsrechner</a></div><div class="footer-col"><strong>Shift Lion</strong><a href="/kontakt.html">Kontakt</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a><a href="/download/android/">Im Play Store öffnen</a></div></div><div class="footer-bottom">© 2026 Shift Lion · Master in Pocket</div></footer>
 
-</main>
+<section class="tool-article-link" aria-label="Ausführlicher Rechenratgeber"><div><strong>Du möchtest die Berechnung genau verstehen?</strong><span>Im Ratgeber findest du Formel, Beispiel und wichtige Einschränkungen.</span></div><a href="/schichtzulagen-berechnen.html">Schichtzulagen verständlich erklärt →</a></section><nav class="topic-path" aria-label="Themenpfad Geld"><div><span>THEMENPFAD GELD</span><strong>Passend weiterlesen und weiterrechnen</strong></div><div class="topic-path-links"><a href="/nachtzuschlag-rechner.html">Nachtzuschlag einzeln berechnen <span aria-hidden="true">→</span></a><a href="/sonntagszuschlag-rechner.html">Sonntagszuschlag einzeln berechnen <span aria-hidden="true">→</span></a><a href="/feiertagszuschlag-rechner.html">Feiertagszuschlag einzeln berechnen <span aria-hidden="true">→</span></a></div></nav></main>
 
 <script src="/german-holidays.js?v=1"></script>
 <script src="/shift-time-core.js?v=2"></script>
@@ -1149,6 +1115,11 @@ gtag('consent','default',{
     resultPanel.style.display =
       "block";
 
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = false;
+    resultApp.dataset.resultVisible = "true";
+    document.dispatchEvent(new CustomEvent("shiftlion:calculator-result", { detail: { element: resultApp } }));
+
     resultPanel.scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -1179,6 +1150,9 @@ gtag('consent','default',{
     document.getElementById("flatAllowance").value = 0;
 
     document.getElementById("resultPanel").style.display = "none";
+    const resultApp = document.getElementById("allowanceResultApp");
+    resultApp.hidden = true;
+    delete resultApp.dataset.resultVisible;
 
   }
 
