@@ -1,0 +1,206 @@
+[
+  {
+    "page": "nachtzuschlag-rechner.html",
+    "viewport": "desktop"
+  },
+  {
+    "page": "nachtzuschlag-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "feiertagszuschlag-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "feiertagszuschlag-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "sonntagszuschlag-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "sonntagszuschlag-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "ueberstunden-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "ueberstunden-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "stundenlohn-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "stundenlohn-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "monats-schichtlohn-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "monats-schichtlohn-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "arbeitszeitrechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "arbeitszeitrechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "arbeitstage-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "arbeitstage-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "pausenrechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "pausenrechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "ruhezeit-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "ruhezeit-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "urlaubsanspruch-rechner.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "urlaubsanspruch-rechner.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "schichtplaner-online.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "schichtplaner-online.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  },
+  {
+    "page": "schichtkalender-2027.html",
+    "viewport": "desktop",
+    "overflow": false,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "smallInputs": 0
+  },
+  {
+    "page": "schichtkalender-2027.html",
+    "viewport": "mobile",
+    "overflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "smallInputs": 0
+  }
+]

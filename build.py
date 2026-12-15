@@ -42,6 +42,22 @@ TOOL_PAGES = {
     "holiday-allowance-calculator.html", "compare-shifts.html",
 }
 
+ETAPPE6_TOOLS = {
+    "nachtzuschlag-rechner.html": ("pay", "split"),
+    "feiertagszuschlag-rechner.html": ("pay", "split"),
+    "sonntagszuschlag-rechner.html": ("pay", "split"),
+    "ueberstunden-rechner.html": ("pay", "split"),
+    "stundenlohn-rechner.html": ("pay", "split"),
+    "monats-schichtlohn-rechner.html": ("pay", "split"),
+    "arbeitszeitrechner.html": ("time", "wide"),
+    "arbeitstage-rechner.html": ("time", "wide"),
+    "pausenrechner.html": ("time", "split"),
+    "ruhezeit-rechner.html": ("time", "split"),
+    "urlaubsanspruch-rechner.html": ("time", "split"),
+    "schichtplaner-online.html": ("planning", "planner"),
+    "schichtkalender-2027.html": ("planning", "planner"),
+}
+
 # Metadata is generated during every build, so it cannot drift from the
 # published URLs.  The page content remains in the source HTML; this block
 # only adds search-engine information to the document head.
@@ -1485,6 +1501,26 @@ def build():
     for target in OUT.rglob("*.html"):
         page = target.read_text(encoding="utf-8")
         relative = target.relative_to(OUT)
+        etappe6 = ETAPPE6_TOOLS.get(relative.as_posix())
+        if etappe6:
+            family, layout = etappe6
+            page = re.sub(
+                r"<body([^>]*)>",
+                rf'<body\1 data-etappe6="{family}" data-etappe6-layout="{layout}">',
+                page,
+                count=1,
+                flags=re.I,
+            )
+            page = page.replace(
+                "</head>",
+                '<link rel="stylesheet" href="/etappe6-tools.css?v=1"></head>',
+                1,
+            )
+            page = page.replace(
+                "</body>",
+                '<script src="/etappe6-tools.js?v=1"></script></body>',
+                1,
+            )
         if relative.as_posix() in TOOL_GUIDES and "<details" not in page.lower():
             page = add_tool_guide(page, relative)
         has_json_ld = re.search(
