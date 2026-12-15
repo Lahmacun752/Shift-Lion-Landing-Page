@@ -21,6 +21,7 @@
   };
 
   const wrapper = document.createElement('section');
+  const now = new Date(), todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   wrapper.className = 'allowance-mode';
   wrapper.innerHTML = `
     <h3>${labels.heading}</h3>
@@ -31,7 +32,7 @@
     <div class="allowance-auto" hidden>
       <p>${labels.intro}</p>
       <div class="allowance-auto-grid">
-        <label>${labels.date}<input id="autoShiftDate" type="date" value="2026-12-06"></label>
+        <label>${labels.date}<input id="autoShiftDate" type="date" value="${todayIso}"></label>
         <label>${labels.start}<input id="autoShiftStart" type="time" value="22:00"></label>
         <label>${labels.end}<input id="autoShiftEnd" type="time" value="06:00"></label>
         <label>${labels.breakStart}<input id="autoBreakStart" type="time" value="02:00"></label>
@@ -47,7 +48,7 @@
   wageField.before(wrapper);
 
   const style = document.createElement('style');
-  style.textContent = `.allowance-mode{margin:18px 0 22px;padding:16px;border:1px solid #cbd5e1;border-radius:20px;background:#f8fafc}.allowance-mode h3{margin:0 0 10px}.allowance-mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.allowance-mode-buttons .secondary-btn{margin:0}.allowance-mode-buttons .is-active{border-color:#020617;background:#020617;color:#fff}.allowance-auto{margin-top:16px}.allowance-auto>p{margin:0 0 12px}.allowance-auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.allowance-auto-grid label{font-size:.82rem;font-weight:850;color:#334155}.allowance-auto-grid input,.allowance-auto-grid select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}.allowance-auto-check{display:block;margin-top:12px;font-weight:800}.allowance-auto-check small{display:block;margin:4px 0 0 24px;font-weight:500}.allowance-auto-status{min-height:1.5em;margin:10px 0 0!important;font-weight:800}.allowance-auto-status.is-error{color:#b91c1c}@media(max-width:560px){.allowance-mode-buttons,.allowance-auto-grid{grid-template-columns:1fr}}`;
+  style.textContent = `.allowance-mode{margin:18px 0 22px;padding:16px;border:1px solid #cbd5e1;border-radius:20px;background:#f8fafc}.allowance-mode h3{margin:0 0 10px}.allowance-mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.allowance-mode-buttons .secondary-btn{margin:0}.allowance-mode-buttons .is-active{border-color:#080d19;background:#080d19;color:#fff}.allowance-auto{margin-top:16px}.allowance-auto>p{margin:0 0 12px}.allowance-auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.allowance-auto-grid label{font-size:.82rem;font-weight:850;color:#334155}.allowance-auto-grid input,.allowance-auto-grid select{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:16px}.allowance-auto-check{display:block;margin-top:12px;font-weight:800}.allowance-auto-check small{display:block;margin:4px 0 0 24px;font-weight:500}.allowance-auto-status{min-height:1.5em;margin:10px 0 0!important;font-weight:800}.allowance-auto-status.is-error{color:#b91c1c}@media(max-width:560px){.allowance-auto-grid{grid-template-columns:1fr}.allowance-mode-buttons{grid-template-columns:1fr 1fr}.allowance-mode-buttons .secondary-btn{padding:10px 6px;font-size:13px}}`;
   document.head.append(style);
 
   const stateSelect = document.getElementById('autoState');
@@ -73,6 +74,7 @@
     generatedIds.forEach(id => { const input = document.getElementById(id); if (input) input.readOnly = mode === 'automatic'; });
   };
   wrapper.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+  setMode(location.hash === '#automatic' ? 'automatic' : 'manual');
 
   document.getElementById('autoApply').addEventListener('click', () => {
     const status = document.getElementById('autoStatus');

@@ -37,6 +37,7 @@
 
   <!-- PDF-Erstellung direkt im Browser -->
   <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+  <script src="/shift-planner-core.js?v=1"></script>
 
   <style>
     * {
@@ -973,6 +974,13 @@ gtag('consent','default',{
   startDateInput.value =
     formatInputDate(new Date());
 
+  try {
+    const handoff = JSON.parse(sessionStorage.getItem('shiftlion:homepage-tools:v1') || 'null')?.planner;
+    if (handoff?.rhythm?.length) rhythm = handoff.rhythm.map(value => ({E:'Früh',L:'Spät',N:'Nacht',O:'Frei'})[value] || value);
+    if (handoff?.start) startDateInput.value = handoff.start;
+    if (handoff?.view) displayDate = new Date(`${handoff.view.slice(0, 7)}-01T12:00:00`);
+  } catch (_error) {}
+
   function renderRhythm() {
 
     rhythmGrid.innerHTML = "";
@@ -1021,35 +1029,12 @@ gtag('consent','default',{
   }
 
   function daysBetween(start, target) {
-
-    const oneDay =
-      24 * 60 * 60 * 1000;
-
-    const startUTC =
-      Date.UTC(
-        start.getFullYear(),
-        start.getMonth(),
-        start.getDate()
-      );
-
-    const targetUTC =
-      Date.UTC(
-        target.getFullYear(),
-        target.getMonth(),
-        target.getDate()
-      );
-
-    return Math.floor(
-      (targetUTC - startUTC) / oneDay
-    );
+    return ShiftPlannerCore.daysBetween(start, target);
 
   }
 
   function positiveModulo(number, divisor) {
-
-    return (
-      (number % divisor) + divisor
-    ) % divisor;
+    return ShiftPlannerCore.positiveModulo(number, divisor);
 
   }
 
@@ -1074,24 +1059,7 @@ gtag('consent','default',{
   }
 
   function getShiftForDate(date) {
-
-    const start =
-      getStartDate();
-
-    if (!start || rhythm.length === 0) {
-      return null;
-    }
-
-    const difference =
-      daysBetween(start, date);
-
-    const rhythmIndex =
-      positiveModulo(
-        difference,
-        rhythm.length
-      );
-
-    return rhythm[rhythmIndex];
+    return ShiftPlannerCore.shiftForDate(rhythm, getStartDate(), date);
 
   }
 

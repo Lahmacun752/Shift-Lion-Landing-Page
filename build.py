@@ -1391,6 +1391,8 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(STATIC, OUT)
+    tool_index_source = (SRC / "tools" / "index.html").read_text(encoding="utf-8")
+    tool_count = len(re.findall(r'class="tool-card(?:\s|\")', tool_index_source))
 
     for source in SRC.rglob("*.html"):
         rel = source.relative_to(SRC)
@@ -1399,6 +1401,7 @@ def build():
         target = OUT / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         text = source.read_text(encoding="utf-8")
+        text = text.replace("{{TOOL_COUNT}}", str(tool_count))
         text = add_english_shift_guide_depth(text, rel)
         text = localize_english_allowance_calculator(text, rel)
         text = text.replace("{{NAV_DE}}", render_nav("nav", "nav"))

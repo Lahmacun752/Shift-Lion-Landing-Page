@@ -1,16 +1,15 @@
 (()=>{
-  const DAY_MS=86400000;
-  function parseDateValue(value){const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');if(!match)return null;const year=Number(match[1]),month=Number(match[2])-1,day=Number(match[3]),utc=Date.UTC(year,month,day),parsed=new Date(utc);if(parsed.getUTCFullYear()!==year||parsed.getUTCMonth()!==month||parsed.getUTCDate()!==day)return null;return utc/DAY_MS;}
-  function calendarDay(date){return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/DAY_MS;}
-  function cycleValue(cycle,startValue,date){const startDay=parseDateValue(startValue);if(startDay===null||!cycle.length)return null;const diff=calendarDay(date)-startDay;return cycle[((diff%cycle.length)+cycle.length)%cycle.length];}
-  const api={parseDateValue,calendarDay,cycleValue};
+  const api=typeof module==='object'&&module.exports?require('./compare-shifts-core.js'):window.CompareShiftsCore;
+  const {parseDateValue,calendarDay,cycleValue}=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
   if(typeof document==='undefined')return;
 
-  const en=document.documentElement.lang==='en',opts=[['E',en?'Early':'Früh'],['L',en?'Late':'Spät'],['N',en?'Night':'Nacht'],['O',en?'Off':'Frei']],defaults=[['E','E','L','L','N','N','O','O'],['L','L','N','N','O','O','E','E']];
-  let cycles=defaults.map(item=>[...item]),offset=0;
+  const en=document.documentElement.lang==='en',opts=[['E',en?'Early':'Früh'],['L',en?'Late':'Spät'],['N',en?'Night':'Nacht'],['O',en?'Off':'Frei']],defaults=[['E','E','E','E','O','O','O','O'],['L','L','L','L','O','O','O','O']];
+  let cycles=defaults.map(item=>[...item]),offset=0,handoff=null;
+  try{handoff=JSON.parse(sessionStorage.getItem('shiftlion:homepage-tools:v1')||'null')?.compare||null;if(handoff?.cycles)cycles=handoff.cycles.map(item=>[...item]);}catch(_error){}
   const q=id=>document.getElementById(id),today=new Date(),localIso=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
-  q('startA').value=q('startB').value=localIso(today);
+  const monthStart=new Date(today.getFullYear(),today.getMonth(),1),secondStart=new Date(today.getFullYear(),today.getMonth(),3);q('startA').value=handoff?.startA||localIso(monthStart);q('startB').value=handoff?.startB||localIso(secondStart);
+  if(handoff?.view){const target=new Date(`${handoff.view.slice(0,7)}-01T12:00:00`);offset=(target.getFullYear()-today.getFullYear())*12+target.getMonth()-today.getMonth();}
   function render(person){q('cycle'+person).innerHTML=cycles[person].map((value,index)=>`<select data-person="${person}" data-i="${index}">${opts.map(option=>`<option value="${option[0]}" ${option[0]===value?'selected':''}>${index+1}. ${option[1]}</option>`).join('')}</select>`).join('');document.querySelectorAll(`[data-person="${person}"]`).forEach(select=>select.onchange=()=>{cycles[person][+select.dataset.i]=select.value;calc();});}
   function clearInvalidResult(){q('count').textContent='';q('list').innerHTML='';q('calendar').innerHTML='';const result=q('compareResultApp');if(result){result.hidden=true;delete result.dataset.resultVisible;}}
   function calc(){const base=new Date(today.getFullYear(),today.getMonth()+offset,1);q('month').textContent=new Intl.DateTimeFormat(en?'en-GB':'de-DE',{month:'long',year:'numeric'}).format(base);const startA=q('startA').value,startB=q('startB').value;if(parseDateValue(startA)===null||parseDateValue(startB)===null){clearInvalidResult();return;}const count=new Date(base.getFullYear(),base.getMonth()+1,0).getDate(),dates=Array.from({length:count},(_,index)=>new Date(base.getFullYear(),base.getMonth(),index+1)),shared=dates.filter(date=>cycleValue(cycles[0],startA,date)==='O'&&cycleValue(cycles[1],startB,date)==='O'),sharedDays=new Set(shared.map(calendarDay));q('count').textContent=shared.length;q('list').innerHTML=shared.map(date=>`<span>✓ ${new Intl.DateTimeFormat(en?'en-GB':'de-DE',{day:'2-digit',month:'2-digit'}).format(date)}</span>`).join('');q('calendar').innerHTML='<i></i>'.repeat((base.getDay()+6)%7)+dates.map(date=>`<div class="date ${sharedDays.has(calendarDay(date))?'shared':''}">${date.getDate()}</div>`).join('');const result=q('compareResultApp');if(result){result.hidden=false;result.dataset.resultVisible='true';document.dispatchEvent(new CustomEvent('shiftlion:calculator-result',{detail:{element:result}}));}}

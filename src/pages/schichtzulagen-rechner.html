@@ -39,6 +39,7 @@
   />
 
   <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/calculator-components.css?v=1" />
 
   <script type="application/ld+json">
   {
@@ -791,9 +792,17 @@
   </div>
 
   <div class="result-total">
-    <span>Brutto inklusive eingegebener Zuschläge</span>
+    <span>Geschätztes Brutto</span>
     <strong id="totalResult">0,00 €</strong>
+    <small>Davon <b id="totalAllowanceSummary">0,00 €</b> Zuschläge</small>
   </div>
+
+  <aside class="result-app-card" id="allowanceResultApp" data-result-tool="schichtzulagen-rechner">
+    <img src="/shift-lion-mark.png" alt="" width="56" height="56">
+    <div><h3>Nicht jeden Monat neu rechnen</h3>
+    <p>Schätze deinen Verdienst aus deinem Schichtplan. Die Lohnübersicht ist in Shift Lion Premium enthalten.</p></div>
+    <a href="/download/android/" data-cta-position="result">Shift Lion für Android ansehen</a>
+  </aside>
 
   <div class="warning">
     Stunden können sich überschneiden. Wenn beispielsweise dieselbe Stunde
@@ -802,12 +811,6 @@
     tatsächlich nebeneinander gezahlt werden, richtet sich nach den für dich
     geltenden Regelungen.
   </div>
-
-  <aside class="result-app-card" id="allowanceResultApp" data-result-tool="schichtzulagen-rechner" hidden>
-    <h3>Nicht jeden Monat neu rechnen</h3>
-    <p>Schätze deinen Verdienst aus deinem Schichtplan. Die Lohnübersicht ist in Shift Lion Premium enthalten.</p>
-    <a href="/download/android/" data-cta-position="result">Shift Lion für Android ansehen</a>
-  </aside>
 
     </div>
 
@@ -919,6 +922,7 @@
 
 <script src="/german-holidays.js?v=1"></script>
 <script src="/shift-time-core.js?v=2"></script>
+<script src="/shift-allowance-core.js?v=1"></script>
 <script src="/shift-allowance-auto.js?v=2"></script>
 <script>
   function toggleMenu(button) { const menu=document.getElementById('mobileMenu'); const open=menu.hasAttribute('hidden'); menu.toggleAttribute('hidden',!open); button.setAttribute('aria-expanded',String(open)); }
@@ -947,7 +951,7 @@
 
   function numberValue(id) {
     const value = Number(
-      document.getElementById(id).value
+      String(document.getElementById(id).value).replace(',', '.')
     );
 
     if (!Number.isFinite(value) || value < 0) {
@@ -972,14 +976,10 @@
     hours,
     rate
   ) {
-    return (
-      hourlyWage *
-      hours *
-      (rate / 100)
-    );
+    return ShiftAllowanceCore.allowance(hourlyWage, hours, rate);
   }
 
-  function calculate() {
+  function calculate(shouldScroll = false) {
 
     const hourlyWage =
       numberValue("hourlyWage");
@@ -1020,56 +1020,9 @@
     const flatAllowance =
       numberValue("flatAllowance");
 
-    const base =
-      hourlyWage *
-      totalHours;
-
-    const night =
-      allowance(
-        hourlyWage,
-        nightHours,
-        nightRate
-      );
-
-    const late =
-      allowance(
-        hourlyWage,
-        lateHours,
-        lateRate
-      );
-
-    const sunday =
-      allowance(
-        hourlyWage,
-        sundayHours,
-        sundayRate
-      );
-
-    const holiday =
-      allowance(
-        hourlyWage,
-        holidayHours,
-        holidayRate
-      );
-
-    const other =
-      allowance(
-        hourlyWage,
-        otherHours,
-        otherRate
-      );
-
-    const allAllowances =
-      night +
-      late +
-      sunday +
-      holiday +
-      other +
-      flatAllowance;
-
-    const total =
-      base +
-      allAllowances;
+    const result = ShiftAllowanceCore.calculate({hourlyWage,totalHours,nightHours,nightRate,lateHours,lateRate,sundayHours,sundayRate,holidayHours,holidayRate,otherHours,otherRate,flatAllowance});
+    const {base,night,late,sunday,holiday,other,total}=result;
+    const allAllowances=result.allowances;
 
     document
       .getElementById("baseResult")
@@ -1112,6 +1065,11 @@
         euro(allAllowances);
 
     document
+      .getElementById("totalAllowanceSummary")
+      .textContent =
+        euro(allAllowances);
+
+    document
       .getElementById("totalResult")
       .textContent =
         euro(total);
@@ -1123,14 +1081,11 @@
       "block";
 
     const resultApp = document.getElementById("allowanceResultApp");
-    resultApp.hidden = false;
     resultApp.dataset.resultVisible = "true";
-    document.dispatchEvent(new CustomEvent("shiftlion:calculator-result", { detail: { element: resultApp } }));
-
-    resultPanel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    if (shouldScroll) {
+      document.dispatchEvent(new CustomEvent("shiftlion:calculator-result", { detail: { element: resultApp } }));
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
   }
 
@@ -1156,10 +1111,7 @@
 
     document.getElementById("flatAllowance").value = 0;
 
-    document.getElementById("resultPanel").style.display = "none";
-    const resultApp = document.getElementById("allowanceResultApp");
-    resultApp.hidden = true;
-    delete resultApp.dataset.resultVisible;
+    calculate(false);
 
   }
 
@@ -1167,7 +1119,7 @@
     .getElementById("calculate")
     .addEventListener(
       "click",
-      calculate
+      () => calculate(true)
     );
 
   document
@@ -1176,6 +1128,13 @@
       "click",
       resetCalculator
     );
+
+  try {
+    const handoff = JSON.parse(sessionStorage.getItem('shiftlion:homepage-tools:v1') || 'null')?.allowance;
+    if (handoff) Object.entries(handoff).forEach(([id, value]) => { const field = document.getElementById(id); if (field) field.value = value; });
+  } catch (_error) {}
+  document.querySelectorAll('#rechner input[type="number"]').forEach(input => input.addEventListener('input', () => calculate(false)));
+  calculate(false);
 </script>
 
 </body>
