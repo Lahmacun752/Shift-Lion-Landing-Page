@@ -20,7 +20,7 @@
   }
 
   let viewMode=location.hash==='#week'?'week':'month',focusDate=handoff?.view?new Date(`${handoff.view.slice(0,10)}T12:00:00`):new Date(today),reported=false;
-  const labels={E:'Früh',L:'Spät',N:'Nacht',O:'Frei'},short={E:'F',L:'S',N:'N',O:'Frei'};
+  const labels={E:'Früh',L:'Spät',N:'Nacht',O:'Frei'},short={E:'Früh',L:'Spät',N:'Nacht',O:'Frei'};
   const dateLong=date=>new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(date);
   const persist=()=>{try{const key='shiftlion:homepage-tools:v1',all=JSON.parse(sessionStorage.getItem(key)||'{}');all.compare={startA:q('startA').value,startB:q('startB').value,cycles:cycles.map(item=>[...item]),view:localIso(focusDate)};sessionStorage.setItem(key,JSON.stringify(all));}catch(_error){}};
   function cycleSummary(cycle){const groups=[];cycle.forEach(value=>{const last=groups[groups.length-1];if(last&&last.value===value)last.count++;else groups.push({value,count:1});});return groups.map(group=>`${group.count} ${labels[group.value]}`).join(' · ');}
