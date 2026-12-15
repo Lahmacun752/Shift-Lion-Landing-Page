@@ -58,6 +58,38 @@ ETAPPE6_TOOLS = {
     "schichtkalender-2027.html": ("planning", "planner"),
 }
 
+ETAPPE7_PAGES = {
+    "ratgeber/index.html": "guide-index",
+    "arbeitstage-schichtrhythmus-berechnen.html": "guide",
+    "arbeitszeit-mit-pause-berechnen.html": "guide",
+    "feiertagszuschlag-nachtschicht.html": "guide",
+    "gemeinsame-freie-tage-schichtplan.html": "guide",
+    "nachtzuschlag-berechnen.html": "guide",
+    "schichtplan-online-erstellen.html": "guide",
+    "schichtzulagen-berechnen.html": "guide",
+    "stundenlohn-aus-gehalt-berechnen.html": "guide",
+    "ueberstunden-auszahlen-oder-freizeit.html": "guide",
+    "fruehschicht-tipps.html": "guide",
+    "spaetschicht-tipps.html": "guide",
+    "nachtschicht-tipps.html": "guide",
+    "schichtarbeit-alltag.html": "guide",
+    "schichtarbeit-beziehung.html": "guide",
+    "schichtarbeit-ernaehrung.html": "guide",
+    "schichtarbeit-familie.html": "guide",
+    "schichtarbeit-fitness.html": "guide",
+    "schichtarbeit-schlaf.html": "guide",
+    "schichtarbeit-stress.html": "guide",
+    "schichtplaner.html": "app",
+    "dienstplan-app.html": "app",
+    "fuer-schichtarbeiter.html": "app",
+    "methodik.html": "info",
+    "kontakt.html": "info",
+    "impressum.html": "legal",
+    "datenschutz.html": "legal",
+    "konto-loeschen.html": "legal",
+    "nutzungsbedingungen.html": "legal",
+}
+
 # Metadata is generated during every build, so it cannot drift from the
 # published URLs.  The page content remains in the source HTML; this block
 # only adds search-engine information to the document head.
@@ -1519,6 +1551,25 @@ def build():
             page = page.replace(
                 "</body>",
                 '<script src="/etappe6-tools.js?v=1"></script></body>',
+                1,
+            )
+        etappe7 = ETAPPE7_PAGES.get(relative.as_posix())
+        if etappe7:
+            page = re.sub(
+                r"<body([^>]*)>",
+                rf'<body\1 data-etappe7="{etappe7}">',
+                page,
+                count=1,
+                flags=re.I,
+            )
+            page = page.replace(
+                "</head>",
+                '<link rel="stylesheet" href="/etappe7-pages.css?v=1"></head>',
+                1,
+            )
+            page = page.replace(
+                "</body>",
+                '<script src="/etappe7-pages.js?v=1"></script></body>',
                 1,
             )
         if relative.as_posix() in TOOL_GUIDES and "<details" not in page.lower():
