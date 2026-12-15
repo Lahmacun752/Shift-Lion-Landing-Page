@@ -184,9 +184,14 @@
     };
     const utilities=document.createElement('section');utilities.className='tool-example-action';utilities.setAttribute('aria-label',isEnglish?'Example values':'Beispieldaten');
     utilities.innerHTML=`<div><strong>${isEnglish?'Start faster with an example':'Mit einem Beispiel schneller starten'}</strong><span>${isEnglish?'Your entries stay in this browser.':'Deine Eingaben bleiben in diesem Browser.'}</span></div><button type="button" data-example>${isEnglish?'Load example':'Beispieldaten laden'}</button><span class="tool-utility-status" aria-live="polite"></span>`;
+    const exampleAnchor=calculator.querySelector('[data-example-anchor]');
     const firstHeading=calculator.querySelector('h2');
-    if(firstHeading)firstHeading.after(utilities);else calculator.prepend(utilities);
+    if(exampleAnchor)exampleAnchor.replaceWith(utilities);else if(firstHeading)firstHeading.after(utilities);else calculator.prepend(utilities);
     utilities.querySelector('[data-example]').addEventListener('click',()=>{
+      if(calculator.dataset.customExamples==='true'){
+        calculator.dispatchEvent(new CustomEvent('shiftlion:load-example',{bubbles:true}));
+        saveInputs();utilities.querySelector('.tool-utility-status').textContent=isEnglish?'Example values loaded.':'Beispieldaten wurden geladen.';return;
+      }
       const example=initialValues.map(value=>({...value,value:value.type==='date'&&!value.value?new Date().toISOString().slice(0,10):value.value}));
       applyValues(example);saveInputs();calculateResult();utilities.querySelector('.tool-utility-status').textContent=isEnglish?'Example values loaded.':'Beispieldaten wurden geladen.';
     });

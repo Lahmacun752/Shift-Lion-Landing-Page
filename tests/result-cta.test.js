@@ -31,7 +31,7 @@ for (const page of [...de, ...en]) {
   if (special.has(page)) {
     assert.ok(html.includes('data-cta-position="result"'), `${page}: result CTA is missing`);
   } else {
-    assert.ok(html.includes('/tool-foundation.js?v=14'), `${page}: shared result CTA controller is missing`);
+    assert.ok(html.includes('/tool-foundation.js?v=15'), `${page}: shared result CTA controller is missing`);
     assert.equal((html.match(/<section class="app-cta"/g) || []).length, 1, `${page}: expected exactly one movable app block`);
   }
 }

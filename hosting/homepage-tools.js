@@ -27,7 +27,9 @@
       const shared=dates.filter(date=>CompareShiftsCore.cycleValue(s.cycles[0],s.startA,date)==='O'&&CompareShiftsCore.cycleValue(s.cycles[1],s.startB,date)==='O'),sharedSet=new Set(shared.map(CompareShiftsCore.calendarDay));
       q('.mini-calendar',panel).innerHTML='<i></i>'.repeat(weekdayOffset(base))+dates.map(date=>`<div class="mini-day ${sharedSet.has(CompareShiftsCore.calendarDay(date))?'is-shared':''}"><span>${date.getDate()}</span>${sharedSet.has(CompareShiftsCore.calendarDay(date))?'<b>frei</b>':''}</div>`).join('');
       q('[data-compare-summary]',panel).textContent=`Diesen Monat habt ihr ${shared.length} gemeinsame freie ${shared.length===1?'Tag':'Tage'}.`;
-      const nextShared=Array.from({length:3660},(_,index)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+index)).find(date=>CompareShiftsCore.cycleValue(s.cycles[0],s.startA,date)==='O'&&CompareShiftsCore.cycleValue(s.cycles[1],s.startB,date)==='O');
+      const nextShared=typeof CompareShiftsCore.nextSharedDate==='function'
+        ?CompareShiftsCore.nextSharedDate(now,s.cycles,[s.startA,s.startB])
+        :Array.from({length:3660},(_,index)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+index)).find(date=>CompareShiftsCore.cycleValue(s.cycles[0],s.startA,date)==='O'&&CompareShiftsCore.cycleValue(s.cycles[1],s.startB,date)==='O');
       q('[data-compare-next]',panel).textContent=nextShared?`Euer nächster gemeinsamer freier Tag ist ${new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(nextShared)}.`:'In den nächsten zehn Jahren wurde kein gemeinsamer freier Tag gefunden.';
       persist();
     }
