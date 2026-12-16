@@ -90,6 +90,24 @@ ETAPPE7_PAGES = {
     "nutzungsbedingungen.html": "legal",
 }
 
+ETAPPE8_TOOLS = {
+    "en/schichtplaner-online.html", "en/shift-calendar-2027.html", "en/compare-shifts.html",
+    "en/working-time-calculator.html", "en/workdays-calculator.html", "en/schichtzulagen-rechner.html",
+    "en/night-allowance-calculator.html", "en/holiday-allowance-calculator.html", "en/overtime-calculator.html",
+    "en/hourly-wage-calculator.html", "en/monthly-shift-pay-calculator.html", "en/break-calculator.html",
+    "en/sunday-allowance-calculator.html", "en/rest-period-calculator.html", "en/leave-entitlement-calculator.html",
+}
+
+def etappe8_family(path):
+    if path == "en/index.html": return "home"
+    if path == "en/tools/index.html": return "tools"
+    if path in ETAPPE8_TOOLS: return "tool"
+    if path == "en/guides/index.html": return "guide-index"
+    if path in {"en/schichtplaner.html", "en/dienstplan-app.html", "en/for-shift-workers.html"}: return "app"
+    if path in {"en/methodology.html", "en/contact.html"}: return "info"
+    if path in {"en/privacy.html", "en/legal-notice.html"}: return "legal"
+    return "guide" if path.startswith("en/") else None
+
 # Metadata is generated during every build, so it cannot drift from the
 # published URLs.  The page content remains in the source HTML; this block
 # only adds search-engine information to the document head.
@@ -114,6 +132,8 @@ SEO_TITLES = {
     "en/schichtzulagen-rechner.html": "Shift Allowance Calculator | Shift Lion",
     "en/schichtplaner.html": "Personal Shift Calendar App for Shift Workers | Shift Lion",
     "en/dienstplan-app.html": "Duty Roster App for Your Personal Calendar | Shift Lion",
+    "en/shift-calendar-2027.html": "Create a Free 2027 Shift Calendar | Shift Lion",
+    "en/contact.html": "Contact Shift Lion | Help and Feedback",
 }
 
 SEO_DESCRIPTIONS = {
@@ -141,6 +161,8 @@ SEO_DESCRIPTIONS = {
     "en/schichtzulagen-rechner.html": "Estimate gross shift pay with night, late, Sunday and public holiday allowances using your own hours and premium rates.",
     "en/schichtplaner.html": "Install the Shift Lion Android shift planner for free: plan personal rotations offline without a mandatory account, compare schedules and review estimated pay.",
     "en/dienstplan-app.html": "Transfer the duty roster created by your employer into a personal calendar and add leave, appointments and days off.",
+    "en/shift-calendar-2027.html": "Create your free 2027 shift calendar with a repeating rotation, calendar weeks and German public holidays by federal state.",
+    "en/contact.html": "Contact Shift Lion with questions, corrections or feedback about the Android app, browser tools and guides.",
     "en/schichtarbeit-alltag.html": "Practical ways to organise appointments, recovery and family life around changing early, late and night shifts.",
     "en/schichtarbeit-beziehung.html": "Protect shared time and communication when partners work different early, late, night or rotating shift schedules.",
     "en/schichtarbeit-ernaehrung.html": "Plan practical meals, caffeine and recovery around early, late and night shifts without making sleep more difficult.",
@@ -158,6 +180,28 @@ LANGUAGE_PAIRS = {
     "ueberstunden-rechner.html": "en/overtime-calculator.html",
     "stundenlohn-rechner.html": "en/hourly-wage-calculator.html",
     "schichten-vergleichen.html": "en/compare-shifts.html",
+    "schichtplaner-online.html": "en/schichtplaner-online.html",
+    "schichtzulagen-rechner.html": "en/schichtzulagen-rechner.html",
+    "schichtkalender-2027.html": "en/shift-calendar-2027.html",
+    "monats-schichtlohn-rechner.html": "en/monthly-shift-pay-calculator.html",
+    "pausenrechner.html": "en/break-calculator.html",
+    "sonntagszuschlag-rechner.html": "en/sunday-allowance-calculator.html",
+    "ruhezeit-rechner.html": "en/rest-period-calculator.html",
+    "urlaubsanspruch-rechner.html": "en/leave-entitlement-calculator.html",
+    "ratgeber/index.html": "en/guides/index.html",
+    "methodik.html": "en/methodology.html", "kontakt.html": "en/contact.html",
+    "datenschutz.html": "en/privacy.html", "impressum.html": "en/legal-notice.html",
+    "schichtplaner.html": "en/schichtplaner.html", "dienstplan-app.html": "en/dienstplan-app.html",
+    "fuer-schichtarbeiter.html": "en/for-shift-workers.html",
+    "nachtzuschlag-berechnen.html": "en/calculate-night-shift-allowance.html",
+    "feiertagszuschlag-nachtschicht.html": "en/holiday-allowance-night-shift.html",
+    "arbeitszeit-mit-pause-berechnen.html": "en/calculate-working-time-with-break.html",
+    "ueberstunden-auszahlen-oder-freizeit.html": "en/overtime-pay-or-time-off.html",
+    "gemeinsame-freie-tage-schichtplan.html": "en/find-shared-days-off-shift-plan.html",
+    "arbeitstage-schichtrhythmus-berechnen.html": "en/calculate-workdays-shift-rotation.html",
+    "stundenlohn-aus-gehalt-berechnen.html": "en/calculate-hourly-wage-from-salary.html",
+    "schichtzulagen-berechnen.html": "en/calculate-shift-allowances.html",
+    "schichtplan-online-erstellen.html": "en/create-shift-plan-online.html",
 }
 
 APP_PAGE_NAMES = {
@@ -478,9 +522,52 @@ def add_seo_metadata(text, rel):
         other_url = CONFIG["site_url"].rstrip("/") + public_path(Path(pair))
         tags.append(f'<link rel="alternate" hreflang="{language}" href="{html.escape(url, quote=True)}">')
         tags.append(f'<link rel="alternate" hreflang="{other_language}" href="{html.escape(other_url, quote=True)}">')
+        if language == "en":
+            tags.append(f'<link rel="alternate" hreflang="x-default" href="{html.escape(other_url, quote=True)}">')
     if tags:
         text = re.sub(r"</head>", "".join(tags) + "</head>", text, count=1, flags=re.I)
     return text
+
+
+def fix_english_language_switch(text, rel):
+    key = rel.as_posix()
+    if not key.startswith("en/"):
+        return text
+    german = next((de for de, english in LANGUAGE_PAIRS.items() if english == key), None)
+    if not german:
+        candidate = key[3:]
+        if (SRC / candidate).exists() or (OUT / candidate).exists():
+            german = candidate
+    if not german:
+        return text
+    target = public_path(Path(german))
+    return re.sub(
+        r'<a\b([^>]*?)href=["\'][^"\']*["\']([^>]*)>\s*(DE|Deutsch)\s*</a>',
+        rf'<a\1href="{html.escape(target, quote=True)}"\2>\3</a>',
+        text,
+        flags=re.I,
+    )
+
+
+def ensure_english_x_default(text, rel):
+    if not rel.as_posix().startswith("en/"):
+        return text
+    key = rel.as_posix()
+    german = next((de for de, english in LANGUAGE_PAIRS.items() if english == key), None)
+    if not german:
+        candidate = key[3:]
+        german = candidate if (SRC / candidate).exists() or (OUT / candidate).exists() else "index.html"
+    base = CONFIG["site_url"].rstrip("/")
+    german_href = base + public_path(Path(german))
+    english_href = base + public_path(rel)
+    tags = ""
+    if 'hreflang="en"' not in text:
+        tags += f'<link rel="alternate" hreflang="en" href="{html.escape(english_href, quote=True)}">'
+    if 'hreflang="de"' not in text:
+        tags += f'<link rel="alternate" hreflang="de" href="{html.escape(german_href, quote=True)}">'
+    if 'hreflang="x-default"' not in text:
+        tags += f'<link rel="alternate" hreflang="x-default" href="{html.escape(german_href, quote=True)}">'
+    return text.replace("</head>", tags + "</head>", 1)
 
 
 def add_social_metadata(text, rel):
@@ -544,18 +631,19 @@ def integrate_contact_page(text, rel):
         return text
     english = rel.as_posix().startswith("en/")
     label = "Contact" if english else "Kontakt"
+    contact_path = "/en/contact.html" if english else "/kontakt.html"
 
     def update_footer(match):
         footer = match.group(0)
         footer = re.sub(
             r'<a\b([^>]*?)href=["\']mailto:[^"\']+["\']([^>]*)>.*?</a>',
-            rf'<a\1href="/kontakt.html"\2>{label}</a>',
+            rf'<a\1href="{contact_path}"\2>{label}</a>',
             footer,
             flags=re.I | re.S,
         )
-        if re.search(r'href=["\']/kontakt\.html["\']', footer, re.I):
+        if re.search(rf'href=["\']{re.escape(contact_path)}["\']', footer, re.I):
             return footer
-        link = f'<a href="/kontakt.html">{label}</a>'
+        link = f'<a href="{contact_path}">{label}</a>'
         if re.search(r"<small\b", footer, re.I):
             return re.sub(r"<small\b", link + "<small", footer, count=1, flags=re.I)
         return re.sub(r"</footer>", link + "</footer>", footer, count=1, flags=re.I)
@@ -1572,6 +1660,20 @@ def build():
                 '<script src="/etappe7-pages.js?v=1"></script></body>',
                 1,
             )
+        etappe8 = etappe8_family(relative.as_posix())
+        if etappe8:
+            page = re.sub(
+                r"<body([^>]*)>",
+                rf'<body\1 data-etappe8="{etappe8}">',
+                page,
+                count=1,
+                flags=re.I,
+            )
+            page = page.replace(
+                "</head>",
+                '<link rel="stylesheet" href="/etappe8-en.css?v=1"></head>',
+                1,
+            )
         if relative.as_posix() in TOOL_GUIDES and "<details" not in page.lower():
             page = add_tool_guide(page, relative)
         has_json_ld = re.search(
@@ -1584,12 +1686,16 @@ def build():
         if not has_json_ld and has_canonical and not is_noindex:
             page = add_structured_data(page, relative)
         page = add_social_metadata(page, relative)
+        page = ensure_english_x_default(page, relative)
+        page = fix_english_language_switch(page, relative)
         page = integrate_contact_page(page, relative)
         page = add_topic_path(page, relative)
         page = add_accessibility_foundation(page)
         page = add_analytics_consent(page)
         page = re.sub(r'/new-calculators\.js(?:\?v=\d+)?"', '/new-calculators.js?v=3"', page)
         page = re.sub(r'/new-calculators\.css(?:\?v=\d+)?"', '/new-calculators.css?v=5"', page)
+        if relative.as_posix().startswith("en/"):
+            page = re.sub(r'en-site\.js(?:\?v=\d+)?', 'en-site.js?v=4', page)
         if relative.as_posix() in {"monats-schichtlohn-rechner.html", "en/monthly-shift-pay-calculator.html"}:
             page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/local-holiday-places.js?v=1"></script><script src="/shift-time-core.js?v=4"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=6"></script></body>')
         target.write_text(page, encoding="utf-8")

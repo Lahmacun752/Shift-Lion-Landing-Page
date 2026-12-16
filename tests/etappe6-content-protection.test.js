@@ -17,7 +17,7 @@ const expected = {
   'ruhezeit-rechner.html':'277f39b512bc2fc2ea09a7cb32b955fff86b90530dfffad8e0916f9dffb4a347',
   'urlaubsanspruch-rechner.html':'59cccd5766139459ffb6671db496b83a14520ab800f1c420d58ed29fedc2a8f4',
   'schichtplaner-online.html':'547cb14f72013202f710ca51b9f3f11d9b7c2d41fdcd51d7de0e819edc38aaac',
-  'schichtkalender-2027.html':'969f75e894d3bdf590382840b46c5bf00ba916b7707aaad9bbad9e981ce9fe1c'
+  'schichtkalender-2027.html':'c8164f312a3038bc84ca42e540d6ee4d48842139e0cd631e0dcd1b691a226bf6'
 };
 const patterns = [
   /<title>[\s\S]*?<\/title>/gi,

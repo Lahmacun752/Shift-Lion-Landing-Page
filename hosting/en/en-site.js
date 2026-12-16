@@ -10,7 +10,7 @@
     if (logo) top.appendChild(logo);
   }
   hero.querySelectorAll('.nav').forEach((nav) => nav.remove());
-  document.querySelector('.language-switch')?.remove();
+  top.querySelectorAll('.desktop-nav,.mobile-nav,.mobile-menu,.menu-toggle,.language-switch').forEach(node => node.remove());
   const links = '<a href="/en/#features">Features</a><a href="/en/compare-shifts.html">Compare Shifts</a><a href="/en/tools/">Tools</a><a href="/download/android/" class="nav-download">Download App</a>';
   const mobileLinks = '<a href="/en/">Home</a><a href="/en/tools/">Free Tools</a><a href="/">Deutsch</a><a href="/download/android/" class="mobile-download">Download App</a>';
   top.insertAdjacentHTML('beforeend', `<nav class="desktop-nav">${links}</nav><div class="language-switch" aria-label="Choose language"><a href="/" lang="de">DE</a><a class="active" href="/en/" lang="en" aria-current="page">EN</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="mobileMenu">☰ Menu</button><nav class="mobile-menu" id="mobileMenu" hidden>${mobileLinks}</nav>`);
@@ -26,7 +26,7 @@
     if (preview && tool) tool.insertAdjacentElement('afterend', preview);
   }
 
-  document.querySelector('.cta')?.insertAdjacentHTML('afterend', '<footer class="site-footer"><div class="footer-grid"><div><img src="../Shift-Lion-Logo-groß.png" alt="Shift Lion"><p>Your personal shift planner for more clarity, better planning and more shared time.</p></div><div class="footer-col"><strong>Shift Lion</strong><a href="/en/">Home</a><a href="/en/schichtplaner.html">Shift Planner</a><a href="/en/dienstplan-app.html">Duty Roster App</a><a href="/en/schichtplaner-online.html">Online Planner</a><a href="/en/schichtzulagen-rechner.html">Allowance Calculator</a></div><div class="footer-col"><strong>Guides</strong><a href="/en/fruehschicht-tipps.html">Early Shift</a><a href="/en/spaetschicht-tipps.html">Late Shift</a><a href="/en/nachtschicht-tipps.html">Night Shift</a><a href="/en/schichtarbeit-alltag.html">Shift Work Life</a><a href="/kontakt.html">Contact</a></div></div><div class="footer-bottom">© 2026 Shift Lion. All rights reserved.</div></footer>');
+  if (!document.querySelector('.site-footer')) document.querySelector('.cta')?.insertAdjacentHTML('afterend', '<footer class="site-footer"><div class="footer-grid"><div><img src="../Shift-Lion-Logo-groß.png" alt="Shift Lion"><p>Your personal shift planner for more clarity, better planning and more shared time.</p></div><div class="footer-col"><strong>Shift Lion</strong><a href="/en/">Home</a><a href="/en/schichtplaner.html">Shift Planner</a><a href="/en/dienstplan-app.html">Duty Roster App</a><a href="/en/schichtplaner-online.html">Online Planner</a><a href="/en/schichtzulagen-rechner.html">Allowance Calculator</a></div><div class="footer-col"><strong>Guides</strong><a href="/en/fruehschicht-tipps.html">Early Shift</a><a href="/en/spaetschicht-tipps.html">Late Shift</a><a href="/en/nachtschicht-tipps.html">Night Shift</a><a href="/en/schichtarbeit-alltag.html">Shift Work Life</a><a href="/en/contact.html">Contact</a></div></div><div class="footer-bottom">© 2026 Shift Lion. All rights reserved.</div></footer>');
   const button = document.querySelector('.menu-toggle');
   const menu = document.getElementById('mobileMenu');
   button?.addEventListener('click', () => {
