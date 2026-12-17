@@ -54,7 +54,7 @@
   </script>
 
   <!-- PDF-Erstellung direkt im Browser -->
-  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+  <script src="/shift-planner-core.js?v=1"></script>
 
   <style>
     * {
@@ -996,6 +996,8 @@
 
       select.className = "shift-select";
 
+      select.setAttribute("aria-label", `Rotation day ${index + 1}`);
+
       options.forEach(option => {
 
         const element =
@@ -1033,36 +1035,11 @@
   }
 
   function daysBetween(start, target) {
-
-    const oneDay =
-      24 * 60 * 60 * 1000;
-
-    const startUTC =
-      Date.UTC(
-        start.getFullYear(),
-        start.getMonth(),
-        start.getDate()
-      );
-
-    const targetUTC =
-      Date.UTC(
-        target.getFullYear(),
-        target.getMonth(),
-        target.getDate()
-      );
-
-    return Math.floor(
-      (targetUTC - startUTC) / oneDay
-    );
-
+    return ShiftPlannerCore.daysBetween(start, target);
   }
 
   function positiveModulo(number, divisor) {
-
-    return (
-      (number % divisor) + divisor
-    ) % divisor;
-
+    return ShiftPlannerCore.positiveModulo(number, divisor);
   }
 
   function getStartDate() {
@@ -1094,16 +1071,7 @@
       return null;
     }
 
-    const difference =
-      daysBetween(start, date);
-
-    const rhythmIndex =
-      positiveModulo(
-        difference,
-        rhythm.length
-      );
-
-    return rhythm[rhythmIndex];
+    return ShiftPlannerCore.shiftForDate(rhythm, start, date);
 
   }
 
@@ -1429,11 +1397,25 @@
     Insgesamt 3 Seiten für ein Jahr.
   */
 
-  function downloadYearPdf() {
+  let pdfLibraryPromise;
+
+  function loadPdfLibrary() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(true);
+    if (pdfLibraryPromise) return pdfLibraryPromise;
+    pdfLibraryPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js";
+      script.onload = () => resolve(Boolean(window.jspdf?.jsPDF));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+    return pdfLibraryPromise;
+  }
+
+  async function downloadYearPdf() {
 
     if (
-      !window.jspdf ||
-      !window.jspdf.jsPDF
+      !(await loadPdfLibrary())
     ) {
 
       alert(
@@ -2040,5 +2022,5 @@
   renderCalendar();
 </script>
 
-<script src="en-tools.js?v=9"></script></body>
+</body>
 </html>

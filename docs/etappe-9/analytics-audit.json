@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-17T06:33:48.143Z",
+  "network": "Google Analytics endpoints blocked; assertions use local dataLayer",
+  "pass": true,
+  "unexpectedParameterKeys": [],
+  "beforeChoice": {
+    "choice": null,
+    "tag": false,
+    "events": [
+      "consent"
+    ]
+  },
+  "afterReject": {
+    "choice": "denied",
+    "tag": false,
+    "events": [
+      "consent",
+      "consent"
+    ]
+  },
+  "afterGrant": {
+    "choice": "granted",
+    "tag": true,
+    "events": [
+      "consent",
+      "consent",
+      "consent",
+      "js",
+      "config"
+    ]
+  },
+  "tracking": {
+    "events": [
+      {
+        "name": "calculator_result_view",
+        "parameters": {
+          "calculator_id": "schichtzulagen-rechner",
+          "page_path": "/schichtzulagen-rechner.html",
+          "language": "de"
+        }
+      },
+      {
+        "name": "calculator_use",
+        "parameters": {
+          "calculator_id": "schichtzulagen-rechner",
+          "calculator_action": "calculate",
+          "page_path": "/schichtzulagen-rechner.html",
+          "language": "de"
+        }
+      },
+      {
+        "name": "play_store_click",
+        "parameters": {
+          "page_path": "/schichtzulagen-rechner.html",
+          "link_destination": "google_play",
+          "cta_position": "content",
+          "language": "de",
+          "transport_type": "beacon"
+        }
+      }
+    ],
+    "containsSensitiveMarker": false,
+    "parameterKeys": [
+      "calculator_id",
+      "page_path",
+      "language",
+      "calculator_action",
+      "link_destination",
+      "cta_position",
+      "transport_type"
+    ]
+  },
+  "afterWithdraw": {
+    "choice": "denied",
+    "tag": false
+  }
+}

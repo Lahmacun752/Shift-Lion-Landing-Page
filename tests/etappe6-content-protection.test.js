@@ -16,7 +16,8 @@ const expected = {
   'pausenrechner.html':'02514eb2df2aab88578c49513ee04480bf15fe827a8d43f930ea36a301eda915',
   'ruhezeit-rechner.html':'277f39b512bc2fc2ea09a7cb32b955fff86b90530dfffad8e0916f9dffb4a347',
   'urlaubsanspruch-rechner.html':'59cccd5766139459ffb6671db496b83a14520ab800f1c420d58ed29fedc2a8f4',
-  'schichtplaner-online.html':'547cb14f72013202f710ca51b9f3f11d9b7c2d41fdcd51d7de0e819edc38aaac',
+  // Etappe 9 restored the pre-modernization guide/FAQ block that the build had skipped.
+  'schichtplaner-online.html':'5b56497d519dfaeb3985520b0654c164c33c15c3a149ec794610c48b165170f4',
   'schichtkalender-2027.html':'c8164f312a3038bc84ca42e540d6ee4d48842139e0cd631e0dcd1b691a226bf6'
 };
 const patterns = [

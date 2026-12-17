@@ -1,0 +1,62 @@
+﻿[
+    {
+        "page":  "home-de",
+        "performance":  100,
+        "accessibility":  100,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  1186,
+        "cls":  0.038,
+        "tbtMs":  44
+    },
+    {
+        "page":  "home-en",
+        "performance":  100,
+        "accessibility":  100,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  1178,
+        "cls":  0,
+        "tbtMs":  68
+    },
+    {
+        "page":  "tools-de",
+        "performance":  100,
+        "accessibility":  100,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  1322,
+        "cls":  0,
+        "tbtMs":  34
+    },
+    {
+        "page":  "tools-en",
+        "performance":  92,
+        "accessibility":  100,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  3312,
+        "cls":  0.023,
+        "tbtMs":  0
+    },
+    {
+        "page":  "planner-de",
+        "performance":  100,
+        "accessibility":  100,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  1504,
+        "cls":  0.020,
+        "tbtMs":  0
+    },
+    {
+        "page":  "planner-en",
+        "performance":  99,
+        "accessibility":  97,
+        "bestPractices":  100,
+        "seo":  100,
+        "lcpMs":  1706,
+        "cls":  0.019,
+        "tbtMs":  0
+    }
+]

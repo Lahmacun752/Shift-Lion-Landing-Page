@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-17T15:16:54.825Z",
+  "browser": "Microsoft Edge (Chromium)",
+  "pages": 90,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1366,
+    1440,
+    1920
+  ],
+  "checks": 720,
+  "failures": [],
+  "consoleAndNetworkProblems": [],
+  "domOrphans": []
+}

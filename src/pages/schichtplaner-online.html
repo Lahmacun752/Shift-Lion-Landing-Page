@@ -54,7 +54,6 @@
   </script>
 
   <!-- PDF-Erstellung direkt im Browser -->
-  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
   <script src="/shift-planner-core.js?v=1"></script>
 
   <style>
@@ -1002,6 +1001,8 @@
 
       select.className = "shift-select";
 
+      select.setAttribute("aria-label", `Rhythmustag ${index + 1}`);
+
       options.forEach(option => {
 
         const element =
@@ -1395,11 +1396,25 @@
     Insgesamt 3 Seiten für ein Jahr.
   */
 
-  function downloadYearPdf() {
+  let pdfLibraryPromise;
+
+  function loadPdfLibrary() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(true);
+    if (pdfLibraryPromise) return pdfLibraryPromise;
+    pdfLibraryPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js";
+      script.onload = () => resolve(Boolean(window.jspdf?.jsPDF));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+    return pdfLibraryPromise;
+  }
+
+  async function downloadYearPdf() {
 
     if (
-      !window.jspdf ||
-      !window.jspdf.jsPDF
+      !(await loadPdfLibrary())
     ) {
 
       alert(

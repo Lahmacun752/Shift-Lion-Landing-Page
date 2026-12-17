@@ -10,6 +10,12 @@ SRC = ROOT / "src" / "pages"
 STATIC = ROOT / "static"
 OUT = ROOT / "hosting"
 CONFIG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+
+
+def inject_before_last(text, closing_tag, content):
+    """Inject into the real document footer, not a tag inside a JS template."""
+    head, separator, tail = text.rpartition(closing_tag)
+    return head + content + separator + tail if separator else text
 GA4_MEASUREMENT_ID = "G-340H6NWJ19"
 
 LEGACY_REDIRECT_PAGES = {"en/fruehschicht-tipps-englisch.html"}
@@ -1636,10 +1642,8 @@ def build():
                 '<link rel="stylesheet" href="/etappe6-tools.css?v=1"></head>',
                 1,
             )
-            page = page.replace(
-                "</body>",
-                '<script src="/etappe6-tools.js?v=1"></script></body>',
-                1,
+            page = inject_before_last(
+                page, "</body>", '<script src="/etappe6-tools.js?v=1"></script>'
             )
         etappe7 = ETAPPE7_PAGES.get(relative.as_posix())
         if etappe7:
@@ -1655,10 +1659,8 @@ def build():
                 '<link rel="stylesheet" href="/etappe7-pages.css?v=1"></head>',
                 1,
             )
-            page = page.replace(
-                "</body>",
-                '<script src="/etappe7-pages.js?v=1"></script></body>',
-                1,
+            page = inject_before_last(
+                page, "</body>", '<script src="/etappe7-pages.js?v=1"></script>'
             )
         etappe8 = etappe8_family(relative.as_posix())
         if etappe8:
@@ -1674,7 +1676,7 @@ def build():
                 '<link rel="stylesheet" href="/etappe8-en.css?v=1"></head>',
                 1,
             )
-        if relative.as_posix() in TOOL_GUIDES and "<details" not in page.lower():
+        if relative.as_posix() in TOOL_GUIDES and 'class="tool-guide"' not in page.lower():
             page = add_tool_guide(page, relative)
         has_json_ld = re.search(
             r'<script\b[^>]*type=["\']application/ld\+json["\']', page, re.I
@@ -1697,7 +1699,7 @@ def build():
         if relative.as_posix().startswith("en/"):
             page = re.sub(r'en-site\.js(?:\?v=\d+)?', 'en-site.js?v=4', page)
         if relative.as_posix() in {"monats-schichtlohn-rechner.html", "en/monthly-shift-pay-calculator.html"}:
-            page = page.replace('</body>', '<script src="/german-holidays.js?v=1"></script><script src="/local-holiday-places.js?v=1"></script><script src="/shift-time-core.js?v=4"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=6"></script></body>')
+            page = inject_before_last(page, '</body>', '<script src="/german-holidays.js?v=1"></script><script src="/local-holiday-places.js?v=1"></script><script src="/shift-time-core.js?v=4"></script><script src="/sfn-tax-core.js?v=1"></script><script src="/monthly-shift-core.js?v=1"></script><script src="/monthly-shift-pay.js?v=6"></script>')
         target.write_text(page, encoding="utf-8")
 
     # Sitemap from the same config: no manual sitemap maintenance.

@@ -7,3 +7,4 @@
   const reset=()=>{if(search)search.value='';chooseCategory('all');search?.focus();};
   search?.addEventListener('input',update);clearSearch?.addEventListener('click',()=>{if(search)search.value='';update();search?.focus();});resetFilters?.addEventListener('click',reset);buttons.forEach(button=>button.addEventListener('click',()=>chooseCategory(button.dataset.category)));update();
 })();
+document.querySelector('#toolSearch')?.setAttribute('aria-label','Tools durchsuchen');

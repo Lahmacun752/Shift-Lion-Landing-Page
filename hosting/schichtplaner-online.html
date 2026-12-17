@@ -36,7 +36,6 @@
   </script>
 
   <!-- PDF-Erstellung direkt im Browser -->
-  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
   <script src="/shift-planner-core.js?v=1"></script>
 
   <style>
@@ -894,7 +893,7 @@ gtag('consent','default',{
     <div class="footer-bottom">© 2026 Shift Lion · Master in Pocket</div>
   </footer>
 
-<section class="tool-article-link" aria-label="Ausführlicher Rechenratgeber"><div><strong>Du möchtest die Berechnung genau verstehen?</strong><span>Im Ratgeber findest du Formel, Beispiel und wichtige Einschränkungen.</span></div><a href="/schichtplan-online-erstellen.html">Online-Schichtplan richtig erstellen →</a></section><section class="planner-positioning" aria-labelledby="plannerChoiceTitle"><span>Den passenden Planer wählen</span><h2 id="plannerChoiceTitle">Kostenloser Grundplan direkt im Browser</h2><p>Der Online-Planer wiederholt deinen festen Schichtrhythmus und erzeugt ohne Konto einen Monats- oder Jahresplan zum Drucken. Einzelne Termine werden hier bewusst nicht verwaltet.</p><div class="planner-choice-grid"><a href="/schichtplaner.html">Persönlichen Schichtkalender dauerhaft nutzen →<span>Für einzelne Änderungen, Urlaub, Termine und die mobile Nutzung.</span></a><a href="/dienstplan-app.html">Arbeitgeber-Dienstplan in den Alltag übertragen →<span>Für einen bereits vorgegebenen betrieblichen Plan.</span></a></div></section><nav class="topic-path" aria-label="Themenpfad Planung"><div><span>THEMENPFAD PLANUNG</span><strong>Passend weiterlesen und weiterrechnen</strong></div><div class="topic-path-links"><a href="/schichtplaner.html">Persönlichen Plan dauerhaft in der App verwalten <span aria-hidden="true">→</span></a><a href="/schichten-vergleichen.html">Gemeinsame freie Tage finden <span aria-hidden="true">→</span></a></div></nav></main>
+<section class="tool-article-link" aria-label="Ausführlicher Rechenratgeber"><div><strong>Du möchtest die Berechnung genau verstehen?</strong><span>Im Ratgeber findest du Formel, Beispiel und wichtige Einschränkungen.</span></div><a href="/schichtplan-online-erstellen.html">Online-Schichtplan richtig erstellen →</a></section><section class="planner-positioning" aria-labelledby="plannerChoiceTitle"><span>Den passenden Planer wählen</span><h2 id="plannerChoiceTitle">Kostenloser Grundplan direkt im Browser</h2><p>Der Online-Planer wiederholt deinen festen Schichtrhythmus und erzeugt ohne Konto einen Monats- oder Jahresplan zum Drucken. Einzelne Termine werden hier bewusst nicht verwaltet.</p><div class="planner-choice-grid"><a href="/schichtplaner.html">Persönlichen Schichtkalender dauerhaft nutzen →<span>Für einzelne Änderungen, Urlaub, Termine und die mobile Nutzung.</span></a><a href="/dienstplan-app.html">Arbeitgeber-Dienstplan in den Alltag übertragen →<span>Für einen bereits vorgegebenen betrieblichen Plan.</span></a></div></section><section class="tool-guide" aria-labelledby="toolGuideTitle"><div class="tool-guide-head"><span>RECHENHILFE</span><h2 id="toolGuideTitle">Ergebnis richtig verstehen</h2></div><div class="tool-guide-grid"><article><h3>Was berechnet dieses Tool?</h3><p>Der kostenlose Online-Schichtplaner überträgt einen persönlichen Rhythmus aus Früh-, Spät-, Nacht- und freien Tagen ab einem bekannten Startdatum in einen Monats- oder Jahreskalender.</p></article><article class="tool-example"><h3>Kurzes Beispiel</h3><p>Ein Rhythmus aus zwei Früh-, zwei Spät-, zwei Nacht- und zwei freien Tagen wird fortlaufend wiederholt und für jeden Kalendertag eingezeichnet.</p></article><article><h3>So wird gerechnet</h3><p>Kalendertage seit dem Startdatum modulo Rhythmuslänge bestimmen, welcher Rhythmustag an einem Datum gilt.</p></article><article><h3>Was berücksichtigt der Rechner nicht?</h3><p>Kurzfristige Dienständerungen, Urlaub, Krankheit und betriebliche Besonderheiten müssen außerhalb des automatisch wiederholten Grundrhythmus berücksichtigt werden.</p></article></div><div class="tool-guide-faq"><h3>Häufige Fragen</h3><details><summary>Ist der Online-Schichtplaner kostenlos?</summary><p>Ja. Der wiederkehrende Grundrhythmus kann ohne Registrierung als Monats- oder Jahresplan erstellt werden.</p></details><details><summary>Bleiben meine Eingaben gespeichert?</summary><p>Der Web-Planer arbeitet direkt im Browser. Für eine dauerhafte persönliche Planung ist die Shift-Lion-App vorgesehen.</p></details><details><summary>Kann ich den Jahresplan drucken?</summary><p>Ja. Der erzeugte Jahresplan kann gedruckt oder als PDF gespeichert werden.</p></details><details><summary>Kann der Plan über Mitternacht reichende Schichten darstellen?</summary><p>Der Kalender markiert den jeweiligen Schichttag. Konkrete Beginn- und Endzeiten werden in diesem Rhythmusplaner nicht berechnet.</p></details></div><div class="tool-guide-links"><div><strong>Passende nächste Schritte</strong><a href="/schichtplan-online-erstellen.html">Online-Schichtplan richtig erstellen →</a><a href="/arbeitstage-rechner.html">Arbeitstage im Schichtrhythmus berechnen →</a><a href="/schichten-vergleichen.html">Zwei Schichtpläne vergleichen →</a><a href="/schichtplaner.html">Persönlichen Schichtkalender dauerhaft nutzen →</a></div></div></section><nav class="topic-path" aria-label="Themenpfad Planung"><div><span>THEMENPFAD PLANUNG</span><strong>Passend weiterlesen und weiterrechnen</strong></div><div class="topic-path-links"><a href="/schichtplaner.html">Persönlichen Plan dauerhaft in der App verwalten <span aria-hidden="true">→</span></a><a href="/schichten-vergleichen.html">Gemeinsame freie Tage finden <span aria-hidden="true">→</span></a></div></nav></main>
 
 <script>
   function toggleMenu(button) {
@@ -991,6 +990,8 @@ gtag('consent','default',{
         document.createElement("select");
 
       select.className = "shift-select";
+
+      select.setAttribute("aria-label", `Rhythmustag ${index + 1}`);
 
       options.forEach(option => {
 
@@ -1385,11 +1386,25 @@ gtag('consent','default',{
     Insgesamt 3 Seiten für ein Jahr.
   */
 
-  function downloadYearPdf() {
+  let pdfLibraryPromise;
+
+  function loadPdfLibrary() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(true);
+    if (pdfLibraryPromise) return pdfLibraryPromise;
+    pdfLibraryPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js";
+      script.onload = () => resolve(Boolean(window.jspdf?.jsPDF));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+    return pdfLibraryPromise;
+  }
+
+  async function downloadYearPdf() {
 
     if (
-      !window.jspdf ||
-      !window.jspdf.jsPDF
+      !(await loadPdfLibrary())
     ) {
 
       alert(
@@ -1824,7 +1839,7 @@ gtag('consent','default',{
           ${content}
         </div>
 
-      <script src="/etappe6-tools.js?v=1"></script></body>
+      </body>
       </html>
     `);
 
@@ -1990,5 +2005,5 @@ gtag('consent','default',{
   renderCalendar();
 </script>
 
-<script src="/tool-foundation.js?v=15"></script></body>
+<script src="/tool-foundation.js?v=15"></script><script src="/etappe6-tools.js?v=1"></script></body>
 </html>

@@ -17,5 +17,6 @@
 .title-block h1{max-width:980px}.all-tools-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.all-tools-grid .compact{min-height:132px}.all-tools-grid .compact h3{font-size:16px}.all-tools-grid .compact p{font-size:13px}
 @media(max-width:1023px){.all-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.all-tools-grid{grid-template-columns:1fr}.all-tools-grid .compact{min-height:112px}.title-block h1{font-size:36px}}
+@media(max-width:767px){.search{font-size:16px}}
 
 

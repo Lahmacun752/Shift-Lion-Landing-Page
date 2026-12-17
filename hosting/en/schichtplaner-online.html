@@ -36,7 +36,7 @@
   </script>
 
   <!-- PDF-Erstellung direkt im Browser -->
-  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+  <script src="/shift-planner-core.js?v=1"></script>
 
   <style>
     * {
@@ -888,7 +888,7 @@ gtag('consent','default',{
     <div class="footer-bottom">© 2026 Shift Lion · Master in Pocket</div>
   <a href="/en/contact.html">Contact</a></footer>
 
-<section class="tool-article-link" aria-label="Detailed calculation guide"><div><strong>Want the full calculation explained?</strong><span>The guide explains the formula, an example and important limitations.</span></div><a href="/en/create-shift-plan-online.html">Create an online shift plan →</a></section><section class="planner-positioning" aria-labelledby="plannerChoiceTitle"><span>Choose the right planner</span><h2 id="plannerChoiceTitle">A free base schedule directly in your browser</h2><p>The online planner repeats a fixed rotation and creates a printable monthly or yearly plan without an account. It deliberately does not manage individual appointments.</p><div class="planner-choice-grid"><a href="/en/schichtplaner.html">Use a permanent personal shift calendar →<span>For individual changes, leave, appointments and mobile planning.</span></a><a href="/en/dienstplan-app.html">Transfer an employer duty roster →<span>For a schedule that has already been set by your workplace.</span></a></div></section></main>
+<section class="tool-article-link" aria-label="Detailed calculation guide"><div><strong>Want the full calculation explained?</strong><span>The guide explains the formula, an example and important limitations.</span></div><a href="/en/create-shift-plan-online.html">Create an online shift plan →</a></section><section class="planner-positioning" aria-labelledby="plannerChoiceTitle"><span>Choose the right planner</span><h2 id="plannerChoiceTitle">A free base schedule directly in your browser</h2><p>The online planner repeats a fixed rotation and creates a printable monthly or yearly plan without an account. It deliberately does not manage individual appointments.</p><div class="planner-choice-grid"><a href="/en/schichtplaner.html">Use a permanent personal shift calendar →<span>For individual changes, leave, appointments and mobile planning.</span></a><a href="/en/dienstplan-app.html">Transfer an employer duty roster →<span>For a schedule that has already been set by your workplace.</span></a></div></section><section class="tool-guide" aria-labelledby="toolGuideTitle"><div class="tool-guide-head"><span>CALCULATION GUIDE</span><h2 id="toolGuideTitle">Understand the result</h2></div><div class="tool-guide-grid"><article><h3>What does this tool calculate?</h3><p>The online shift planner places a repeating rotation into a monthly or yearly calendar from your selected start date.</p></article><article class="tool-example"><h3>Example</h3><p>A rotation of two early, two late, two night and two off days repeats continuously across the calendar.</p></article><article><h3>How it is calculated</h3><p>Calendar days since the start date modulo rotation length determine which rotation day applies to each date.</p></article><article><h3>What is not included?</h3><p>Short-notice roster changes, leave, sickness and company-specific exceptions are outside the automatically repeated base rotation.</p></article></div><div class="tool-guide-faq"><h3>Frequently asked questions</h3><details><summary>Are my entries stored permanently?</summary><p>The web planner works in your browser. The Shift Lion app is intended for ongoing personal planning.</p></details><details><summary>Can I print the yearly plan?</summary><p>Yes. The generated plan can be printed or saved as a PDF.</p></details><details><summary>Does it calculate exact overnight hours?</summary><p>It marks the shift assigned to each date; exact start and end times are not calculated here.</p></details></div><div class="tool-guide-links"><div><strong>Useful next steps</strong><a href="/en/create-shift-plan-online.html">Create an online shift plan →</a><a href="/en/workdays-calculator.html">Calculate workdays →</a><a href="/en/compare-shifts.html">Compare rotations →</a></div></div></section></main>
 
 <script>
   function toggleMenu(button) {
@@ -986,6 +986,8 @@ gtag('consent','default',{
 
       select.className = "shift-select";
 
+      select.setAttribute("aria-label", `Rotation day ${index + 1}`);
+
       options.forEach(option => {
 
         const element =
@@ -1023,36 +1025,11 @@ gtag('consent','default',{
   }
 
   function daysBetween(start, target) {
-
-    const oneDay =
-      24 * 60 * 60 * 1000;
-
-    const startUTC =
-      Date.UTC(
-        start.getFullYear(),
-        start.getMonth(),
-        start.getDate()
-      );
-
-    const targetUTC =
-      Date.UTC(
-        target.getFullYear(),
-        target.getMonth(),
-        target.getDate()
-      );
-
-    return Math.floor(
-      (targetUTC - startUTC) / oneDay
-    );
-
+    return ShiftPlannerCore.daysBetween(start, target);
   }
 
   function positiveModulo(number, divisor) {
-
-    return (
-      (number % divisor) + divisor
-    ) % divisor;
-
+    return ShiftPlannerCore.positiveModulo(number, divisor);
   }
 
   function getStartDate() {
@@ -1084,16 +1061,7 @@ gtag('consent','default',{
       return null;
     }
 
-    const difference =
-      daysBetween(start, date);
-
-    const rhythmIndex =
-      positiveModulo(
-        difference,
-        rhythm.length
-      );
-
-    return rhythm[rhythmIndex];
+    return ShiftPlannerCore.shiftForDate(rhythm, start, date);
 
   }
 
@@ -1419,11 +1387,25 @@ gtag('consent','default',{
     Insgesamt 3 Seiten für ein Jahr.
   */
 
-  function downloadYearPdf() {
+  let pdfLibraryPromise;
+
+  function loadPdfLibrary() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(true);
+    if (pdfLibraryPromise) return pdfLibraryPromise;
+    pdfLibraryPromise = new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js";
+      script.onload = () => resolve(Boolean(window.jspdf?.jsPDF));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+    return pdfLibraryPromise;
+  }
+
+  async function downloadYearPdf() {
 
     if (
-      !window.jspdf ||
-      !window.jspdf.jsPDF
+      !(await loadPdfLibrary())
     ) {
 
       alert(
@@ -2030,5 +2012,5 @@ gtag('consent','default',{
   renderCalendar();
 </script>
 
-<script src="en-tools.js?v=9"></script><script src="/tool-foundation.js?v=15"></script></body>
+<script src="/tool-foundation.js?v=15"></script></body>
 </html>

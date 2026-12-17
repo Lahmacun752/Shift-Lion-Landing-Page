@@ -6,3 +6,5 @@
 .planner-choice-grid a{display:block;padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#172033;text-decoration:none;font-weight:900}
 .planner-choice-grid a span{display:block;margin-top:6px;color:#64748b;font-size:.9rem;font-weight:600;line-height:1.5}
 @media(max-width:720px){.planner-positioning{width:min(100% - 28px,680px)}.planner-choice-grid{grid-template-columns:1fr}}
+body.tool-page .shift-nacht{color:#29143f!important}
+body.tool-page .tool-method-note{color:#475569!important}

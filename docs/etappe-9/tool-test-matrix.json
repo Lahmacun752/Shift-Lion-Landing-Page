@@ -1,0 +1,820 @@
+{
+  "generatedAt": "2026-12-17T15:25:27.214Z",
+  "tools": 15,
+  "languages": 2,
+  "cases": [
+    {
+      "language": "de",
+      "tool": "Online-Schichtplaner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Online-Schichtplaner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Online-Schichtplaner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Online Shift Planner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Online Shift Planner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Online Shift Planner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtkalender 2027",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtkalender 2027",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtkalender 2027",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Calendar 2027",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Calendar 2027",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Calendar 2027",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-planner-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtvergleich",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtvergleich",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtvergleich",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Compare Shifts",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Compare Shifts",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Compare Shifts",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/compare-shifts.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitszeitrechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitszeitrechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitszeitrechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Working Time Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Working Time Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Working Time Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-time-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitstage-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitstage-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Arbeitstage-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Workdays Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Workdays Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Workdays Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtzulagen-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtzulagen-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Schichtzulagen-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Allowance Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Allowance Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Shift Allowance Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/shift-allowance-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Nachtzuschlag-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Nachtzuschlag-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Nachtzuschlag-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Night Allowance Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Night Allowance Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Night Allowance Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Feiertagszuschlag-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Feiertagszuschlag-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Feiertagszuschlag-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Public Holiday Premium Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Public Holiday Premium Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Public Holiday Premium Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Überstunden-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Überstunden-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Überstunden-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Overtime Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Overtime Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Overtime Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Stundenlohn-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Stundenlohn-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Stundenlohn-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Hourly Wage Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Hourly Wage Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Hourly Wage Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Monats-Schichtlohnrechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Monats-Schichtlohnrechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Monats-Schichtlohnrechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Monthly Shift Pay Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Monthly Shift Pay Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Monthly Shift Pay Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/monthly-shift-core.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Pausenrechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Pausenrechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Pausenrechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Break Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Break Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Break Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Sonntagszuschlag-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Sonntagszuschlag-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Sonntagszuschlag-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Sunday Allowance Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Sunday Allowance Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Sunday Allowance Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Ruhezeitrechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Ruhezeitrechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Ruhezeitrechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Rest Period Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Rest Period Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Rest Period Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Urlaubsanspruch-Rechner",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Urlaubsanspruch-Rechner",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "de",
+      "tool": "Urlaubsanspruch-Rechner",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": null,
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Leave Entitlement Calculator",
+      "case": 1,
+      "profile": "standard/example values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Leave Entitlement Calculator",
+      "case": 2,
+      "profile": "zero or boundary values",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    },
+    {
+      "language": "en",
+      "tool": "Leave Entitlement Calculator",
+      "case": 3,
+      "profile": "decimal, calendar or cross-boundary edge case",
+      "verifiedBy": "tests/etappe6-calculation-matrix.test.js",
+      "sharedCoreParity": "tests/etappe8-english-parity.test.js",
+      "status": "passed"
+    }
+  ],
+  "passed": 90,
+  "failed": 0,
+  "note": "Expected results are independently asserted in the referenced calculation tests; English pages use the same calculation modules and are additionally covered by the parity suite."
+}
